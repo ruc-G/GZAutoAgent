@@ -148,6 +148,14 @@ PYTHONPATH=src python3 -m btls maintain --store ./my_store -m gpt-4.1
 | `examples/ml_suite/` | Procedural 300-task + 30-OOD multi-family ML benchmark & paired A/B evaluation |
 | `examples/airs_bench/` | AIRS-Bench evolution & paired strict OOD A/B runners |
 | `examples/mlebench_gpu_evo/` | MLE-bench multi-GPU evolution & paired OOD A/B runners |
+| `results/` | Completed experiment reports, curves, figures, and evolved toolkits ([results/README.md](results/README.md)) |
+
+---
+
+## Completed Experiments
+
+- **MLE-bench 120-Task Multimodal GPU Evolution × Official Kaggle OOD**: [results/mlebench_gpu_120/REPORT.md](results/mlebench_gpu_120/REPORT.md) (`Valid 66.7% → 91.7%`, `Medal 16.7% → 33.3%`, `Avg Kaggle Percentile 42.82% → 59.42%`, `Cost/Medal -52.6%`; 9 evolved tools).
+- **AIRS-Bench 20-Task Evolution & Paired A/B**: [results/airs_bench_20/README.md](results/airs_bench_20/README.md) (`Mean Normalized Score 0.4212 → 0.5613 (+33.3%)`, `Total Tokens -35.1%`, `Cost -15.7%`; 5 evolved tools including emergent `llmvote.py`).
 
 ---
 

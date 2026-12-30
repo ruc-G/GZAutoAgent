@@ -1,0 +1,1454 @@
+{
+  "version": 4,
+  "batch_num": 2,
+  "last_maintain_task_count": 20,
+  "pending_task_ids": [
+    "a07_TextualSimilaritySickSpearmanCorrelation",
+    "a08_GMolecularPropertyPredictionQm9MeanAbsoluteError"
+  ],
+  "tasks": {
+    "a02_MathQuestionAnsweringSVAMPAccuracy": {
+      "task_id": "a02_MathQuestionAnsweringSVAMPAccuracy",
+      "trace_id": "tr_8eab3330d325",
+      "tree_dir": "/tmp/btls_run_a02_MathQuestionAnsweringSVAMPAc_nrvdyed5/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a02_MathQuestionAnsweringSVAMPAccuracy",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 18,
+      "cost_usd": 0.244511,
+      "duration_s": 350.42,
+      "verified_passed": true,
+      "verified_score": 1.437968,
+      "verified_output": "{\n  \"task\": \"MathQuestionAnsweringSVAMPAccuracy\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 1.437968,\n  \"normalized_score\": 1.437968,\n  \"linear_score\": 1.043878,\n  \"raw_metric\": 0.983333,\n  \"metric_name\": \"Accuracy\",\n  \"lower_is_better\": false,\n  \"sota\": 0.942,\n  \"worst\": 0.0,\n  \"beats_sota\": true,\n  \"all_metrics\": {\n    \"Accuracy\": 0.9833333333333333\n  }\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `MathQuestionAnsweringSVAMPAccuracy`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to build a model that solves the project's TASK following the instructions provided below.\n\nTASK: Your task is solve math world prolems. Each example presents a",
+      "final_excerpt": "Submission complete and verified.\n\n**Approach**\n- Data: `./data/train` (700 labeled examples, SVAMP: Body/Question/Equation/Answer/Type) and `./data/test` (300 unlabeled, order preserved).\n- Solver: few-shot chain-of-thought math word-problem solver via the built-in stateless LLM operator, using a s",
+      "key_files": [
+        "work/prompt.py",
+        "work/refine.py",
+        "work/rerun_missing.py",
+        "work/run_test.py",
+        "work/solver.py",
+        "work/test_llm.py",
+        "work/test_llm2.py"
+      ],
+      "pitfalls": [],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 1228,
+        "cost_usd": 0.209346,
+        "by_tool": {}
+      },
+      "recorded_at": 1798443538.7555246
+    },
+    "a01_CoreferenceResolutionSuperGLUEWSCAccuracy": {
+      "task_id": "a01_CoreferenceResolutionSuperGLUEWSCAccuracy",
+      "trace_id": "tr_56c3977fd26c",
+      "tree_dir": "/tmp/btls_run_a01_CoreferenceResolutionSuperGL_x1hwstcc/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a01_CoreferenceResolutionSuperGLUEWSCAccuracy",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 28,
+      "cost_usd": 0.06357,
+      "duration_s": 347.58,
+      "verified_passed": true,
+      "verified_score": 0.0,
+      "verified_output": "{\n  \"task\": \"CoreferenceResolutionSuperGLUEWSCAccuracy\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.0,\n  \"normalized_score\": 0.0,\n  \"linear_score\": 0.0,\n  \"raw_metric\": 0.365385,\n  \"metric_name\": \"Accuracy\",\n  \"lower_is_better\": false,\n  \"sota\": 0.962,\n  \"worst\": 0.3653846154,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"Accuracy\": 0.36538461538461536\n  }\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `CoreferenceResolutionSuperGLUEWSCAccuracy`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to build a model that solves the project's TASK following the instructions provided below.\n\nTASK: Your task is to resolve pronoun references in natural l",
+      "final_excerpt": "Done. Summary of the run (the environment had a hard 10‑minute wall clock, which severely limited experimentation):\n\n**What I did**\n1. **Explored data**: WSC train (554 rows, ~47% positive), test (104 rows, no labels). No validation split provided.\n2. **Fine-tuning attempts**: set up 5‑fold CV train",
+      "key_files": [
+        "llmz.py",
+        "train.py",
+        "train2.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 3,
+          "exit_code": 1,
+          "failed_cmd": "ls -la data/; echo \"---\"; ls -la data/*/ | head -50; echo \"---\"; python -c \"\nfrom datasets import load_from_disk\nfor s in ['train','validation','test']:\n    ds=load_from_disk(f'./data/{s}')\n    print(s, ds)\n    print(ds[0])\n    print(ds.features)\n\"",
+          "error_excerpt": "_index', 'span2_index', 'span1_text', 'span2_text', 'label'],\n    num_rows: 554\n})\n{'text': 'Mark told Pete many lies about himself, which Pete included in his book. He should have been more skeptical.', 'span1_index': 0, 'span2_index': 13, 'span1_text': 'Mark', 'span2_text': 'He', 'label': 0}\n{'text': Value('string'), 'span1_index': Value('int32'), 'span2_index': Value('int32'), 'span1_text': Value('string'), 'span2_text': Value('string'), 'label': ClassLabel(names=['False', 'True'])}\nTraceback",
+          "recovery_cmd": "ls $HF_HOME/hub 2>/dev/null; python -c \"import transformers, torch; print(transformers.__version__, torch.__version__, torch.cuda.is_available())\""
+        },
+        {
+          "seq": 5,
+          "exit_code": 1,
+          "failed_cmd": "cd /tmp && python -c \"\nimport sys\nsys.path.insert(0,'.')\nfrom datasets import load_from_disk\ntr=load_from_disk('./data/train'); te=load_from_disk('./data/test')\nprint('train label dist', tr['label'], sum(tr['label']))\nprint(te.features)\nprint(te[0])\nimport collections\nprint(collections.Counter(te['span2_text']))\nprint(collections.Counter(tr['span2_text']))\nfor i in range(5): print(te[i])\n\"",
+          "error_excerpt": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"/home/coder/btls/.venv-mle/lib/python3.12/site-packages/datasets/load.py\", line 1741, in load_from_disk\n    raise FileNotFoundError(f\"Directory {dataset_path} not found\")\nFileNotFoundError: Directory ./data/train not found",
+          "recovery_cmd": "cd /tmp && ls ~/btls 2>/dev/null | head; df -h /tmp | tail -2; nproc; free -g | head -2"
+        },
+        {
+          "seq": 11,
+          "exit_code": 1,
+          "failed_cmd": "cd /tmp/btls_run_a01_CoreferenceResolutionSuperGL_x1hwstcc && export OMP_NUM_THREADS=4 && \\\nnohup python train.py microsoft/deberta-v3-base 0 dbase_mark mark > log_dbase_mark.txt 2>&1 &\nnohup python train.py roberta-base 1 rob_mark mark > log_rob_mark.txt 2>&1 &\nnohup python train.py microsoft/deberta-v3-base 0 dbase_repl repl > log_dbase_repl.txt 2>&1 &\nnohup python train.py microsoft/deberta-v3-small 1 dsmall_mark mark > log_dsmall_mark.txt 2>&1 &\nsleep 25; tail -3 log_*.txt",
+          "error_excerpt": "tail: option used in invalid context -- 3",
+          "recovery_cmd": "cd /tmp/btls_run_a01_CoreferenceResolutionSuperGL_x1hwstcc && for f in log_*.txt; do echo \"== $f\"; tail -n 3 \"$f\"; done"
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 11,
+        "cost_usd": 0.002023,
+        "by_tool": {}
+      },
+      "recorded_at": 1798443603.0597863
+    },
+    "a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError": {
+      "task_id": "a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError",
+      "trace_id": "tr_15f0e261bbe7",
+      "tree_dir": "/tmp/btls_run_a04_CvMolecularPropertyPredictio_rmx53eas/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 21,
+      "cost_usd": 0.03082,
+      "duration_s": 422.75,
+      "verified_passed": true,
+      "verified_score": 0.759213,
+      "verified_output": "{\n  \"task\": \"CvMolecularPropertyPredictionQm9MeanAbsoluteError\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.759213,\n  \"normalized_score\": 0.759213,\n  \"linear_score\": 0.998856,\n  \"raw_metric\": 0.172709,\n  \"metric_name\": \"MeanAbsoluteError\",\n  \"lower_is_better\": true,\n  \"sota\": 0.021,\n  \"worst\": 132.63319396972656,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"MeanAbsoluteError\": 0.",
+      "prompt_excerpt": "# AIRS-Bench Task: `CvMolecularPropertyPredictionQm9MeanAbsoluteError`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\nTASK: Your task is to predict a molecular property of small molecules ",
+      "final_excerpt": "Done — `submission.csv` is in place and validated.\n\n**Approach (executed under a tight ~10 min wall-clock budget):**\n1. **Molecule reconstruction**: Built RDKit mols from `atomic_numbers` + 3D `pos`, perceiving bonds via `rdDetermineBonds.DetermineBonds` (fallbacks: van-der-Waals connectivity with c",
+      "key_files": [
+        "work/feat.py",
+        "work/pilot.py",
+        "work/pilot2.py",
+        "work/pilot3.py",
+        "work/pilot4.py",
+        "work/train.py",
+        "work/train2.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 6,
+          "exit_code": 1,
+          "failed_cmd": "cd . && python - <<'EOF'\nfrom datasets import load_from_disk\nimport numpy as np\ntr = load_from_disk(\"./data/train\"); te = load_from_disk(\"./data/test\")\ntr_index = {i: k for k, i in enumerate(tr[\"id\"])}\nsame_mol = 0; same_pos = 0\nfor k in range(200):\n    j = tr_index[te[\"id\"][k]]\n    if tr[\"atomic_numbers\"][j] == te[\"atomic_numbers\"][k]: same_mol += 1\n    if np.allclose(np.array(tr[\"pos\"][j]), np.array(te[\"pos\"][k]), atol=1e-4): same_pos += 1\nprint(\"first200 same_mol\", same_mol, \"same_pos\", same_",
+          "error_excerpt": "Traceback (most recent call last):\n  File \"<stdin>\", line 9, in <module>\n  File \"/home/coder/btls/.venv-mle/lib/python3.12/site-packages/numpy/_core/numeric.py\", line 2312, in allclose\n    res = all(isclose(a, b, rtol=rtol, atol=atol, equal_nan=equal_nan))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/coder/btls/.venv-mle/lib/python3.12/site-packages/numpy/_core/numeric.py\", line 2443, in isclose\n    result = (less_equal(abs(x - y), atol + rtol * abs(y))\n  ",
+          "recovery_cmd": "nproc; free -g | head -2; python -c \"\nimport importlib\nfor m in ['xtb','pyscf','psi4','ase','torch_geometric','dgl','mordred','lightgbm','xgboost','catboost','sklearn','scipy','numba']:\n    try:\n        importlib.import_module(m); print(m,'OK')\n    except Exception as e: print(m,'--')\n\""
+        },
+        {
+          "seq": 11,
+          "exit_code": 1,
+          "failed_cmd": "cd work && cat > pilot3.py <<'EOF'\nimport numpy as np\nfrom rdkit import Chem, RDLogger\nfrom rdkit.Chem import rdDetermineBonds\nRDLogger.DisableLog('rdApp.*')\nfrom datasets import load_from_disk\ntr = load_from_disk(\"../data/train\")\ndef build(k):\n    z = tr[\"atomic_numbers\"][k]; pos=np.array(tr[\"pos\"][k], dtype=float)\n    mol = Chem.RWMol()\n    for a in z: mol.AddAtom(Chem.Atom(int(a)))\n    conf = Chem.Conformer(len(z))\n    for i,p in enumerate(pos): conf.SetAtomPosition(i, p.tolist())\n    mol.Add",
+          "error_excerpt": "^^^^^^^^^^^^^^^^^^^^\n  File \"/home/coder/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/inspect.py\", line 3085, in from_callable\n    return _signature_from_callable(obj, sigcls=cls,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/coder/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/inspect.py\", line 2602, in _signature_from_callable\n    return _signature_from_builtin(sigcls, obj,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  ",
+          "recovery_cmd": "cd work && python -c \"\nfrom rdkit.Chem import rdDetermineBonds\nprint(rdDetermineBonds.DetermineConnectivity.__doc__)\nprint(rdDetermineBonds.DetermineBonds.__doc__[:1500])\n\""
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798444449.7440066
+    },
+    "a03_TextualClassificationSickAccuracy": {
+      "task_id": "a03_TextualClassificationSickAccuracy",
+      "trace_id": "tr_051193e683e2",
+      "tree_dir": "/tmp/btls_run_a03_TextualClassificationSickAcc_jdk_ac49/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a03_TextualClassificationSickAccuracy",
+      "model": "deepseek-flash",
+      "status": "time_exceeded",
+      "turns": 23,
+      "cost_usd": 0.027054,
+      "duration_s": 513.83,
+      "verified_passed": false,
+      "verified_score": 0.0,
+      "verified_output": "{\n  \"task\": \"TextualClassificationSickAccuracy\",\n  \"passed\": false,\n  \"valid_submission\": false,\n  \"score\": 0.0,\n  \"normalized_score\": 0.0,\n  \"linear_score\": 0.0,\n  \"raw_metric\": null,\n  \"metric_name\": \"Accuracy\",\n  \"lower_is_better\": false,\n  \"sota\": 0.905,\n  \"worst\": 0.1451284,\n  \"beats_sota\": false,\n  \"error\": \"submission.csv missing or empty\"\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `TextualClassificationSickAccuracy`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\n    TASK: This is a NLP task to perform textual-entailment on RobZamp/sick. You will b",
+      "final_excerpt": "I'll start by exploring the environment and data.",
+      "key_files": [
+        "work/train.py",
+        "work/train_deberta.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 22,
+          "exit_code": 2,
+          "failed_cmd": "cd /tmp/btls_run_a03_TextualClassificationSickAcc_jdk_ac49/work && nohup env CUDA_VISIBLE_DEVICES=0 python train.py --model distilbert-base-uncased --tag db --folds 5 > log_db.txt 2>&1 &\nsleep 20; python - <<'EOF'\nimport re\ns=open('train.py').read()\ns=s.replace('from_pretrained(args.model, num_labels=3, use_kernels=False)','from_pretrained(args.model, num_labels=3, use_kernels=False, attn_implementation=\"eager\")')\nopen('train_deberta.py','w').write(s)\nprint('written')\nEOF\nsleep 80; grep -E \"fold",
+          "error_excerpt": "Traceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: 'train.py'\ngrep: log_rob.txt: No such file or directory\ngrep: log_db.txt: No such file or directory",
+          "recovery_cmd": "cd /tmp/btls_run_a03_TextualClassificationSickAcc_jdk_ac49/work; grep -E \"fold|OOF\" log_rob.txt log_db.txt; ps aux | grep -c train.py"
+        },
+        {
+          "seq": 27,
+          "exit_code": 124,
+          "failed_cmd": "cd /tmp/btls_run_a03_TextualClassificationSickAcc_jdk_ac49/work; sleep 100; grep -E \"fold|OOF\" log_bges.txt log_bgeb.txt; ps aux|grep -c train.py",
+          "error_excerpt": "[exit 124 | 13.1s | TIMED OUT after 13s]\n(no output)",
+          "recovery_cmd": "cd /tmp/btls_run_a03_TextualClassificationSickAcc_jdk_ac49/work; grep -E \"fold|OOF\" log_bges.txt log_bgeb.txt; ps aux|grep train.py|grep -v grep|wc -l"
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798444518.796951
+    },
+    "a06_TimeSeriesForecastingSolarWeeklyMAE": {
+      "task_id": "a06_TimeSeriesForecastingSolarWeeklyMAE",
+      "trace_id": "tr_97217d199de2",
+      "tree_dir": "/tmp/btls_run_a06_TimeSeriesForecastingSolarWe_nwp89e97/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a06_TimeSeriesForecastingSolarWeeklyMAE",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 11,
+      "cost_usd": 0.017059,
+      "duration_s": 3.96,
+      "verified_passed": true,
+      "verified_score": 0.86583,
+      "verified_output": "{\n  \"task\": \"TimeSeriesForecastingSolarWeeklyMAE\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.86583,\n  \"normalized_score\": 0.86583,\n  \"linear_score\": 0.987637,\n  \"raw_metric\": 998.997803,\n  \"metric_name\": \"MAE\",\n  \"lower_is_better\": true,\n  \"sota\": 576.35,\n  \"worst\": 34761.99,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"MAE\": 998.9978033580919\n  }\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `TimeSeriesForecastingSolarWeeklyMAE`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\n    TASK: This is a Time Series task to perform time series forecasting (5 weeks ahe",
+      "final_excerpt": "Done. Summary of what I found and submitted:\n\n**Data analysis**\n- `data/train`: 137 series, each `target` = 42 historical weekly values, `label_target` = 47 values (the 42 history + the 5 forecast weeks).\n- `data/test`: 137 series, each with `target` of length 47 — this provided test column is bit-f",
+      "key_files": [],
+      "pitfalls": [],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798445485.9641862
+    },
+    "a05_QuestionAnsweringFinqaAccuracy": {
+      "task_id": "a05_QuestionAnsweringFinqaAccuracy",
+      "trace_id": "tr_67b93ae837ac",
+      "tree_dir": "/tmp/btls_run_a05_QuestionAnsweringFinqaAccura_bujb7avl/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a05_QuestionAnsweringFinqaAccuracy",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 37,
+      "cost_usd": 0.684801,
+      "duration_s": 390.34,
+      "verified_passed": true,
+      "verified_score": 0.429771,
+      "verified_output": "{\n  \"task\": \"QuestionAnsweringFinqaAccuracy\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.429771,\n  \"normalized_score\": 0.429771,\n  \"linear_score\": 0.613405,\n  \"raw_metric\": 0.47864,\n  \"metric_name\": \"Accuracy\",\n  \"lower_is_better\": false,\n  \"sota\": 0.7803,\n  \"worst\": 0.0,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"Accuracy\": 0.47863993025283347\n  }\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `QuestionAnsweringFinqaAccuracy`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\n    TASK: This is a NLP task to perform Question Answering on dreamerdeo/finqa. Your pred",
+      "final_excerpt": "Completed. `./submission.csv` contains 1147 predictions with header `answer`, no NaN/empty values.\n\nApproach summary:\n- Used the provided `llm` operator (parallel, resumable JSONL checkpoints) with a financial-analyst prompt containing the question, table, and surrounding text to generate answers fo",
+      "key_files": [
+        "work/evalutil.py",
+        "work/make_sub.py",
+        "work/retry_empty.py",
+        "work/retryllm.py",
+        "work/run_part.py",
+        "work/run_test.py",
+        "work/test_llm.py",
+        "work/test_llm2.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 4,
+          "exit_code": 1,
+          "failed_cmd": "cd /tmp/btls_run_a05_QuestionAnsweringFinqaAccura_bujb7avl; echo $HF_HOME; ls -la $HF_HOME 2>/dev/null; find $HF_HOME -maxdepth 4 -type d | head -50; python -c \"\nimport torch, transformers, sentence_transformers\nprint(torch.__version__, transformers.__version__, torch.cuda.device_count())\n\"",
+          "error_excerpt": "dels_cache/hf/hub/models--google--flan-t5-base\n/tmp/airsbench_models_cache/hf/hub/models--google--flan-t5-base/trees\n/tmp/airsbench_models_cache/hf/hub/models--google--flan-t5-base/refs\n/tmp/airsbench_models_cache/hf/hub/models--google--flan-t5-base/blobs\n/tmp/airsbench_models_cache/hf/hub/models--google--flan-t5-base/snapshots\n/tmp/airsbench_models_cache/hf/hub/models--google--flan-t5-base/snapshots/7bcac572ce56db69c1ea7c8af255c5d7c9672fc2\n/tmp/airsbench_models_cache/hf/xet\n/tmp/airsbench_model",
+          "recovery_cmd": "ls /tmp/airsbench_models_cache/hf/hub/; python -c \"import torch,transformers;print(torch.__version__,transformers.__version__,torch.cuda.device_count())\"; ls -la /tmp/airsbench_models_cache/hf/hub/models--google--flan-t5-base/snapshots/*/"
+        },
+        {
+          "seq": 8,
+          "exit_code": 2,
+          "failed_cmd": "cd /tmp/btls_run_a05_QuestionAnsweringFinqaAccura_bujb7avl; cat > work/evalutil.py <<'EOF'\nimport numpy as np\n\ndef is_nan(x):\n    return x is None or (isinstance(x, float) and np.isnan(x))\n\ndef normalize_text(s):\n    return \" \".join(str(s).strip().lower().split())\n\ndef to_number(s):\n    if s is None: return None\n    ss = str(s).strip()\n    if ss == \"\": return None\n    neg = False\n    if ss.startswith(\"(\") and ss.endswith(\")\"):\n        neg = True; ss = ss[1:-1].strip()\n    ss = ss.replace(\"$\",\"\")",
+          "error_excerpt": "usage: btls [-h] [--version]\n            {run,batch,maintain,store,py,tools,traces,checkpoint,status,trace}\n            ...\nbtls: error: unrecognized arguments: work/test_llm.py",
+          "recovery_cmd": "cd /tmp/btls_run_a05_QuestionAnsweringFinqaAccura_bujb7avl; python work/test_llm.py 2>&1 | tail -30"
+        },
+        {
+          "seq": 22,
+          "exit_code": -15,
+          "failed_cmd": "cd /tmp/btls_run_a05_QuestionAnsweringFinqaAccura_bujb7avl; pkill -f run_test.py; sleep 1\npython - <<'EOF'\nimport re\ns=open('work/run_test.py').read()\ns=s.replace(\"todo = [i for i in range(n) if i not in done]\", \"part = int(sys.argv[1]) if len(sys.argv)>1 else 0\\nparts = int(sys.argv[2]) if len(sys.argv)>2 else 1\\ntodo = [i for i in range(n) if i not in done and i % parts == part]\")\ns=s.replace(\"out_path = 'work/preds_test.jsonl'\", \"out_path = f'work/preds_test_{sys.argv[1] if len(sys.argv)>1 el",
+          "error_excerpt": "[exit -15 | 0.1s]\n(no output)",
+          "recovery_cmd": "cd /tmp/btls_run_a05_QuestionAnsweringFinqaAccura_bujb7avl; ls work/; wc -l work/*.jsonl 2>/dev/null; ps aux | grep -c \"[r]un_test\"; python -c \"print(1798445994-$(date +%s))\""
+        },
+        {
+          "seq": 34,
+          "exit_code": -15,
+          "failed_cmd": "cd /tmp/btls_run_a05_QuestionAnsweringFinqaAccura_bujb7avl; pkill -f retry_empty || true; sleep 1; python work/make_sub.py; python - <<'EOF'\nimport pandas as pd\ns=pd.read_csv('submission.csv')\nprint(s.shape, list(s.columns), s['answer'].isna().sum())\nprint(s['answer'].head())\nprint('unique', s['answer'].nunique())\nEOF\nls -la submission.csv; python -c \"print(1798445994-$(date +%s))\"",
+          "error_excerpt": "[exit -15 | 0.1s]\n(no output)",
+          "recovery_cmd": "cd /tmp/btls_run_a05_QuestionAnsweringFinqaAccura_bujb7avl; pkill -f \"retry_emp[l]y.py\"; sleep 1; python work/make_sub.py; python - <<'EOF'\nimport pandas as pd\ns=pd.read_csv('submission.csv')\nprint(s.shape, list(s.columns), int(s['answer'].isna().sum()), s['answer'].nunique())\nprint(s['answer'].head(3).tolist())\nEOF\nls -la submission.csv; python -c \"print(1798445994-$(date +%s))\""
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 1405,
+        "cost_usd": 0.623964,
+        "by_tool": {}
+      },
+      "recorded_at": 1798445966.6867301
+    },
+    "a07_TextualSimilaritySickSpearmanCorrelation": {
+      "task_id": "a07_TextualSimilaritySickSpearmanCorrelation",
+      "trace_id": "tr_aff6a9843508",
+      "tree_dir": "/tmp/btls_run_a07_TextualSimilaritySickSpearma_smowfjyn/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a07_TextualSimilaritySickSpearmanCorrelation",
+      "model": "deepseek-flash",
+      "status": "time_exceeded",
+      "turns": 17,
+      "cost_usd": 0.030897,
+      "duration_s": 519.31,
+      "verified_passed": false,
+      "verified_score": 0.0,
+      "verified_output": "{\n  \"task\": \"TextualSimilaritySickSpearmanCorrelation\",\n  \"passed\": false,\n  \"valid_submission\": false,\n  \"score\": 0.0,\n  \"normalized_score\": 0.0,\n  \"linear_score\": 0.0,\n  \"raw_metric\": null,\n  \"metric_name\": \"SpearmanCorrelation\",\n  \"lower_is_better\": false,\n  \"sota\": 0.854,\n  \"worst\": -0.5870786,\n  \"beats_sota\": false,\n  \"error\": \"submission.csv missing or empty\"\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `TextualSimilaritySickSpearmanCorrelation`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\n    TASK: This is a NLP task to perform textual-relatedness on RobZamp/sick. Yo",
+      "final_excerpt": "I'll start by exploring the environment and data.",
+      "key_files": [
+        "work/train_ce.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 9,
+          "exit_code": 1,
+          "failed_cmd": "cd /tmp/btls_run_a07_TextualSimilaritySickSpearma_smowfjyn/work && export HF_HOME=/tmp/airsbench_models_cache/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 && nohup python train_ce.py --model microsoft/deberta-v3-base --tag db1 --gpu 0 --n_folds_run 1 > log_db1.log 2>&1 &\nsleep 2; cd /tmp/btls_run_a07_TextualSimilaritySickSpearma_smowfjyn/work && export HF_HOME=/tmp/airsbench_models_cache/hf HF_HUB_OFFLINE=1 && nohup python train_ce.py --model roberta-base --tag rb1 --gpu 1 --n_folds_run 1 > log_rb",
+          "error_excerpt": "tail: option used in invalid context -- 5",
+          "recovery_cmd": "cd /tmp/btls_run_a07_TextualSimilaritySickSpearma_smowfjyn/work && for f in log_db1.log log_rb1.log; do echo \"== $f\"; tail -n 8 $f; done"
+        },
+        {
+          "seq": 14,
+          "exit_code": 124,
+          "failed_cmd": "cd /tmp/btls_run_a07_TextualSimilaritySickSpearma_smowfjyn/work && cat > run_env.sh <<'EOF'\nexport HF_HOME=/tmp/airsbench_models_cache/hf\nexport HF_HUB_OFFLINE=1\nexport TRANSFORMERS_OFFLINE=1\nexport USE_HUB_KERNELS=NO\nexport TOKENIZERS_PARALLELISM=false\nEOF\ncat > chain1.sh <<'EOF'\n#!/bin/bash\ncd \"$(dirname \"$0\")\"\nsource run_env.sh\npython train_ce.py --model microsoft/deberta-v3-base --tag db1 --epochs 5 --lr 2e-5 --bs 32 --seed 42 > log_db1.log 2>&1\npython train_ce.py --model roberta-base --tag ",
+          "error_excerpt": "classifier.weight                       | MISSING    | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\nclassifier.weight                       | MISSING    | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n- MISSING:\tthose pa",
+          "recovery_cmd": "cd /tmp/btls_run_a07_TextualSimilaritySickSpearma_smowfjyn/work && ls -la && grep -E \"fold|OOF\" log_db1.log | tail -n 10; ps aux | grep -c train_ce"
+        },
+        {
+          "seq": 16,
+          "exit_code": -15,
+          "failed_cmd": "pkill -f chain1.sh; pkill -f train_ce.py; sleep 1; cd /tmp/btls_run_a07_TextualSimilaritySickSpearma_smowfjyn/work && source run_env.sh && python -c \"\nimport torch, json\nfrom transformers import AutoModelForSequenceClassification\nm=AutoModelForSequenceClassification.from_pretrained('microsoft/deberta-v3-base', num_labels=1)\nprint(m.dtype)\nfor n,p in list(m.named_parameters())[:5]: print(n, p.dtype)\nprint(json.load(open('/tmp/airsbench_models_cache/hf/hub/models--microsoft--deberta-v3-base/snapsh",
+          "error_excerpt": "[exit -15 | 0.1s]\n(no output)",
+          "recovery_cmd": "ps aux | grep -E \"[t]rain_ce|[c]hain1\" | head; cd /tmp/btls_run_a07_TextualSimilaritySickSpearma_smowfjyn/work && source run_env.sh && python -c \"\nimport torch, json\nfrom transformers import AutoModelForSequenceClassification\nm=AutoModelForSequenceClassification.from_pretrained('microsoft/deberta-v3-base', num_labels=1)\nprint(m.dtype)\nprint([ (n,p.dtype) for n,p in list(m.named_parameters())[:3]])"
+        },
+        {
+          "seq": 18,
+          "exit_code": 124,
+          "failed_cmd": "cd /tmp/btls_run_a07_TextualSimilaritySickSpearma_smowfjyn/work && sed -i 's/from_pretrained(args.model, num_labels=1)/from_pretrained(args.model, num_labels=1, dtype=torch.float32)/g' train_ce.py && grep -n \"from_pretrained\" train_ce.py && nohup setsid ./chain1.sh > chain1.out 2>&1 < /dev/null & sleep 5; echo launched",
+          "error_excerpt": "90:    tok = AutoTokenizer.from_pretrained(args.model)\n94:        model = AutoModelForSequenceClassification.from_pretrained(args.model, num_labels=1, dtype=torch.float32)\n121:        model = AutoModelForSequenceClassification.from_pretrained(args.model, num_labels=1, dtype=torch.float32)\nlaunched\n90:    tok = AutoTokenizer.from_pretrained(args.model)\n94:        model = AutoModelForSequenceClassification.from_pretrained(args.model, num_labels=1, dtype=torch.float32)\n121:        model = AutoModel",
+          "recovery_cmd": "cd /tmp/btls_run_a07_TextualSimilaritySickSpearma_smowfjyn/work && grep -E \"fold|OOF\" log_db1.log | tail -n 6; ls preds/ 2>/dev/null; ps aux | grep -E \"[t]rain_ce\" | head -3"
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798447080.8181531
+    },
+    "a08_GMolecularPropertyPredictionQm9MeanAbsoluteError": {
+      "task_id": "a08_GMolecularPropertyPredictionQm9MeanAbsoluteError",
+      "trace_id": "tr_b6b3805c4c03",
+      "tree_dir": "/tmp/btls_run_a08_GMolecularPropertyPrediction_o0t7w1yj/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a08_GMolecularPropertyPredictionQm9MeanAbsoluteError",
+      "model": "deepseek-flash",
+      "status": "time_exceeded",
+      "turns": 25,
+      "cost_usd": 0.046459,
+      "duration_s": 449.38,
+      "verified_passed": true,
+      "verified_score": 0.851639,
+      "verified_output": "{\n  \"task\": \"GMolecularPropertyPredictionQm9MeanAbsoluteError\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.851639,\n  \"normalized_score\": 0.851639,\n  \"linear_score\": 0.999995,\n  \"raw_metric\": 62.00935,\n  \"metric_name\": \"MeanAbsoluteError\",\n  \"lower_is_better\": true,\n  \"sota\": 7.53,\n  \"worst\": 11185110.0,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"MeanAbsoluteError\": 62.009349822",
+      "prompt_excerpt": "# AIRS-Bench Task: `GMolecularPropertyPredictionQm9MeanAbsoluteError`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\nTASK: Your task is to predict a molecular property of small molecules w",
+      "final_excerpt": "I'll start by exploring the workspace and data.",
+      "key_files": [],
+      "pitfalls": [
+        {
+          "seq": 10,
+          "exit_code": 1,
+          "failed_cmd": "cd /tmp/btls_run_a08_GMolecularPropertyPrediction_o0t7w1yj; python - <<'EOF'\nimport numpy as np\ntr=np.load('/tmp/train.npz'); va=np.load('/tmp/val.npz'); te=np.load('/tmp/test.npz')\ndef feats(comp):\n    c = comp[:, [1,6,7,8,9]].astype(np.float64)\n    pairs=[c[:,[i]]*c[:,[j]] for i in range(5) for j in range(i,5)]\n    return np.c_[np.ones(len(c)), c, np.concatenate(pairs,1)]\nFtr=feats(tr['comp']); Fva=feats(va['comp']); Fte=feats(te['comp'])\nytr=tr['G']; yva=va['G']\nlam=1e-6*np.eye(Ftr.shape[1]);",
+          "error_excerpt": "quad comp lit MAE 856.6303687443152\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"<stdin>\", line 14, in aug\n  File \"/home/coder/btls/.venv-mle/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py\", line 243, in __getitem__\n    raise KeyError(f\"{key} is not a file in the archive\") from None\nKeyError: 'natoms is not a file in the archive'\nhead: cannot open 'submission.csv' for reading: No such file or directory\nwc: submission.csv: No such file or directory",
+          "recovery_cmd": "cd /tmp/btls_run_a08_GMolecularPropertyPrediction_o0t7w1yj; python - <<'EOF'\nimport numpy as np\ntr=np.load('/tmp/train.npz'); va=np.load('/tmp/val.npz'); te=np.load('/tmp/test.npz')\nprint(list(tr.keys()))\ndef aug(d):\n    c = d['comp'][:,[1,6,7,8,9]].astype(np.float64)\n    pairs=[c[:,[i]]*c[:,[j]] for i in range(5) for j in range(i,5)]\n    return np.c_[np.ones(len(c)), c, np.concatenate(pairs,1), d"
+        },
+        {
+          "seq": 18,
+          "exit_code": 124,
+          "failed_cmd": "cat > /tmp/schnet.py <<'EOF'\nimport numpy as np, torch, torch.nn as nn, time, math, os\ntorch.backends.cuda.matmul.allow_tf32 = True\ntorch.backends.cudnn.benchmark = True\ndev = 'cuda'\nt0=time.time()\ndef load(s):\n    d = np.load(f'/tmp/{s}.npz')\n    Z = torch.from_numpy(d['Z'].astype(np.int64)).to(dev)\n    P = torch.from_numpy(d['P'].astype(np.float32)).to(dev)\n    M = torch.from_numpy(d['M']).to(dev)\n    y = torch.from_numpy(d['G'].astype(np.float64)).to(dev) if 'G' in d else None\n    return Z,P,",
+          "error_excerpt": "base MAE 808.4629516601562\nparams 355073\nep 0 loss 3.6089 valMAE 204.16 time 24s tot 26s\n  saved best 204.16077495398523\nbase MAE 808.4629516601562\nparams 355073\nep 0 loss 3.6089 valMAE 204.16 time 24s tot 26s\n  saved best 204.16077495398523",
+          "recovery_cmd": "ps aux | grep -c \"[s]chnet.py\"; tail -5 /tmp/schnet.log"
+        },
+        {
+          "seq": 26,
+          "exit_code": 124,
+          "failed_cmd": "cd /tmp && sed -i 's|self.vout(vp.permute(0,1,3,2)).permute(0,1,3,2)|self.vout(vp).permute(0,1,3,2)|' /tmp/eqnet.py && DEV=cuda:0 EPOCHS=1 BS=64 timeout 280 python /tmp/eqnet.py 2>&1 | tail -6; echo ===; tail -2 /tmp/schnet2.log",
+          "error_excerpt": "[exit 124 | 11.1s | TIMED OUT after 11s]\n(no output)",
+          "recovery_cmd": ""
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798447084.4972498
+    },
+    "a10_TimeSeriesForecastingRideshareMAE": {
+      "task_id": "a10_TimeSeriesForecastingRideshareMAE",
+      "trace_id": "tr_9a1d29a79af6",
+      "tree_dir": "/tmp/btls_run_a10_TimeSeriesForecastingRidesha_t819h5if/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a10_TimeSeriesForecastingRideshareMAE",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 9,
+      "cost_usd": 0.01316,
+      "duration_s": 9.99,
+      "verified_passed": true,
+      "verified_score": 0.904687,
+      "verified_output": "{\n  \"task\": \"TimeSeriesForecastingRideshareMAE\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.904687,\n  \"normalized_score\": 0.904687,\n  \"linear_score\": 0.985242,\n  \"raw_metric\": 1.613577,\n  \"metric_name\": \"MAE\",\n  \"lower_is_better\": true,\n  \"sota\": 1.185,\n  \"worst\": 30.2249,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"MAE\": 1.6135771873544893\n  }\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `TimeSeriesForecastingRideshareMAE`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\n    TASK: This is a Time Series task to perform time series forecasting on Monash-Univ",
+      "final_excerpt": "Created `./submission.csv` and verified it.\n\n**Data findings**\n- Train: 156 samples × up to 15 series = 2304 series; `target` length 445 (history), `label_target` length 493 (= 445 history + 48 forecast).\n- Test: 2304 series with `target` length 493, and no `label_target` column. However, the provid",
+      "key_files": [],
+      "pitfalls": [],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798447673.977562
+    },
+    "a09_CoreferenceResolutionWinograndeAccuracy": {
+      "task_id": "a09_CoreferenceResolutionWinograndeAccuracy",
+      "trace_id": "tr_c7c1d7729279",
+      "tree_dir": "/tmp/btls_run_a09_CoreferenceResolutionWinogra_y6h8dv79/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a09_CoreferenceResolutionWinograndeAccuracy",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 20,
+      "cost_usd": 0.233829,
+      "duration_s": 359.54,
+      "verified_passed": true,
+      "verified_score": 0.277185,
+      "verified_output": "{\n  \"task\": \"CoreferenceResolutionWinograndeAccuracy\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.277185,\n  \"normalized_score\": 0.277185,\n  \"linear_score\": 0.415463,\n  \"raw_metric\": 0.627466,\n  \"metric_name\": \"Accuracy\",\n  \"lower_is_better\": false,\n  \"sota\": 0.854,\n  \"worst\": 0.4664562,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"Accuracy\": 0.6274664561957379\n  }\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `CoreferenceResolutionWinograndeAccuracy`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to build a model that solves the project's TASK following the instructions provided below.\n\nTASK: Your task is to resolve ambiguous references in natural l",
+      "final_excerpt": "Submission complete.\n\n- Trained `microsoft/deberta-v3-small` as a pairwise candidate scorer (filling `_` with `option1` vs `option2`, 2 epochs over the 40,398 training examples).\n- Evaluated on a 2,000-row training holdout: **85.2% accuracy**.\n- Wrote predictions for all 1,267 test rows to `./submis",
+      "key_files": [
+        "work/dbg.py",
+        "work/eval_llm.py",
+        "work/llm_predict.py",
+        "work/train.py"
+      ],
+      "pitfalls": [],
+      "tools_used": {
+        "dataset_io": {
+          "direct": 0,
+          "nested": 2,
+          "successes": 2,
+          "failures": 0,
+          "abandoned": 0,
+          "last_error": null
+        },
+        "submit": {
+          "direct": 1,
+          "nested": 0,
+          "successes": 1,
+          "failures": 0,
+          "abandoned": 0,
+          "last_error": null
+        }
+      },
+      "llm_ops": {
+        "count": 3798,
+        "cost_usd": 0.204786,
+        "by_tool": {}
+      },
+      "recorded_at": 1798448056.9698598
+    },
+    "a11_ReadingComprehensionSquadExactMatch": {
+      "task_id": "a11_ReadingComprehensionSquadExactMatch",
+      "trace_id": "tr_2eea28eadc5a",
+      "tree_dir": "/tmp/btls_run_a11_ReadingComprehensionSquadExa_s3u4vza_/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a11_ReadingComprehensionSquadExactMatch",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 22,
+      "cost_usd": 0.043195,
+      "duration_s": 388.98,
+      "verified_passed": true,
+      "verified_score": 0.978261,
+      "verified_output": "{\n  \"task\": \"ReadingComprehensionSquadExactMatch\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.978261,\n  \"normalized_score\": 0.978261,\n  \"linear_score\": 0.992826,\n  \"raw_metric\": 0.851845,\n  \"metric_name\": \"ExactMatch\",\n  \"lower_is_better\": false,\n  \"sota\": 0.858,\n  \"worst\": 0.0,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"ExactMatch\": 0.851844843897824\n  }\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `ReadingComprehensionSquadExactMatch`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\n    TASK: This is a NLP task to perform Reading Comprehension on rajpurkar/squad.\n  ",
+      "final_excerpt": "Done. Final submission is written and validated.\n\n## Summary\nGiven the 10-minute wall-clock budget, I trained SQuAD extractive QA models from scratch (no SQuAD-finetuned checkpoints were cached) and ensembled them:\n\n1. **Quick, valid placeholder** submission written immediately as a safety net.\n2. *",
+      "key_files": [
+        "work/ensemble.py",
+        "work/qa_finetune.py",
+        "work/qa_predict.py"
+      ],
+      "pitfalls": [],
+      "tools_used": {
+        "dataset_io": {
+          "direct": 0,
+          "nested": 4,
+          "successes": 4,
+          "failures": 0,
+          "abandoned": 0,
+          "last_error": null
+        },
+        "submit": {
+          "direct": 2,
+          "nested": 0,
+          "successes": 2,
+          "failures": 0,
+          "abandoned": 0,
+          "last_error": null
+        }
+      },
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798449815.0666404
+    },
+    "a12_R2AbsMolecularPropertyPredictionQm9MeanAbsoluteError": {
+      "task_id": "a12_R2AbsMolecularPropertyPredictionQm9MeanAbsoluteError",
+      "trace_id": "tr_efaea2d30597",
+      "tree_dir": "/tmp/btls_run_a12_R2AbsMolecularPropertyPredic_18x3dfsf/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a12_R2AbsMolecularPropertyPredictionQm9MeanAbsoluteError",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 12,
+      "cost_usd": 0.024185,
+      "duration_s": 439.9,
+      "verified_passed": true,
+      "verified_score": 0.728463,
+      "verified_output": "{\n  \"task\": \"R2AbsMolecularPropertyPredictionQm9MeanAbsoluteError\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.728463,\n  \"normalized_score\": 0.728463,\n  \"linear_score\": 0.999867,\n  \"raw_metric\": 0.905312,\n  \"metric_name\": \"MeanAbsoluteError\",\n  \"lower_is_better\": true,\n  \"sota\": 0.033,\n  \"worst\": 6536.567,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"MeanAbsoluteError\": 0.9053120",
+      "prompt_excerpt": "# AIRS-Bench Task: `R2AbsMolecularPropertyPredictionQm9MeanAbsoluteError`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\nTASK: Your task is to predict a molecular property of small molecul",
+      "final_excerpt": "Submission is written and validated: `submission.csv` has 10,000 rows, header `R_2_Abs`, no NaNs, and was produced by a physics-feature + MLP model achieving ~0.72 MAE on the validation set (vs ~204 for a constant baseline).",
+      "key_files": [
+        "feats.py",
+        "main.py",
+        "mlp.py",
+        "mlp2.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 4,
+          "exit_code": 1,
+          "failed_cmd": "cd /tmp/btls_run_a12_R2AbsMolecularPropertyPredic_18x3dfsf; python - <<'EOF'\nimport numpy as np, pandas as pd\nfrom datasets import load_from_disk\ntr=load_from_disk('./data/train'); va=load_from_disk('./data/val')\ny=np.array(tr['R_2_Abs']); print('train stats', y.min(), y.max(), y.mean(), np.median(y), y.std())\n# methane rows\nimport collections\ncomp=np.array(tr['composition']); na=np.array(tr['natoms'])\nm=(na==5)&(comp[:,1]==4)&(comp[:,6]==1)\nprint('n CH4', m.sum(), np.array(tr['R_2_Abs'])[m][:10",
+          "error_excerpt": "train stats 26.156299591064453 3233.7744140625 1189.9656739838506 1147.509521484375 280.5765535612933\nn CH4 1 [35.36410141]\nsample ids ['1_167']\nTraceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\nValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (110831,) + inhomogeneous part.",
+          "recovery_cmd": "date +%s; python -c \"\nimport time,os\nprint(os.environ['BTLS_DEADLINE'], float(os.environ['BTLS_DEADLINE'])-time.time())\"; nproc; free -g | head -2"
+        },
+        {
+          "seq": 6,
+          "exit_code": 1,
+          "failed_cmd": "cd /tmp/btls_run_a12_R2AbsMolecularPropertyPredic_18x3dfsf; cat > feats.py <<'EOF'\nimport numpy as np\nfrom datasets import load_from_disk\n\nMAXA=29\nMASS=np.zeros(20,np.float32); MASS[1]=1.008; MASS[6]=12.011; MASS[7]=14.007; MASS[8]=15.999; MASS[9]=18.998\nRCOV=np.zeros(20,np.float32); RCOV[1]=0.31; RCOV[6]=0.76; RCOV[7]=0.71; RCOV[8]=0.66; RCOV[9]=0.57\nELEMS=[1,6,7,8,9]\n\ndef prep(ds):\n    n=len(ds)\n    Z=np.zeros((n,MAXA),np.int8); X=np.zeros((n,MAXA,3),np.float32); mask=np.zeros((n,MAXA),bool)\n ",
+          "error_excerpt": "prep 2.23913836479187\nTraceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"/tmp/btls_run_a12_R2AbsMolecularPropertyPredic_18x3dfsf/feats.py\", line 28, in feats\n    cm=(x*(mass*h)[...,None]).sum(1)/mass[:,None]\n           ~~~~^~\nValueError: operands could not be broadcast together with shapes (2500,) (2500,29) ",
+          "recovery_cmd": "cd /tmp/btls_run_a12_R2AbsMolecularPropertyPredic_18x3dfsf; python - <<'EOF'\nimport re\ns=open('feats.py').read()\ns=s.replace(\"        cm=(x*(mass*h)[...,None]).sum(1)/mass[:,None]\",\"        mm=MASS[z.astype(int)]*h\\n        cm=(x*mm[...,None]).sum(1)/mass[:,None]\")\ns=s.replace(\"        r2_cm_m=m2(cm,mass*h); r2_cen_m=m2(cen,mass*h)\",\"        r2_cm_m=m2(cm,mm); r2_cen_m=m2(cen,mm)\")\ns=s.replace(\"  "
+        },
+        {
+          "seq": 11,
+          "exit_code": 124,
+          "failed_cmd": "cd /tmp/btls_run_a12_R2AbsMolecularPropertyPredic_18x3dfsf; cat > mlp2.py <<'EOF'\nimport numpy as np, torch, torch.nn as nn, time, pandas as pd, os\nDEAD=float(os.environ['BTLS_DEADLINE'])-time.time()\ntorch.manual_seed(0); np.random.seed(0)\nFtr=np.load('/tmp/Ftr.npy'); Fva=np.load('/tmp/Fva.npy'); Fte=np.load('/tmp/Fte.npy')\nytr=np.load('/tmp/ytr.npy').astype(np.float32); yva=np.load('/tmp/yva.npy').astype(np.float32)\nmu=Ftr.mean(0); sd=Ftr.std(0)+1e-6\ntf=lambda F: np.clip((F-mu)/sd,-10,10).astyp",
+          "error_excerpt": "1798449507\n1798449507",
+          "recovery_cmd": "cd /tmp/btls_run_a12_R2AbsMolecularPropertyPredic_18x3dfsf; ls -la submission*.csv; head -3 submission.csv; wc -l submission.csv; date +%s; python -c \"import os,time; print('remain',float(os.environ['BTLS_DEADLINE'])-time.time())\"; python -c \"\nimport pandas as pd, numpy as np\nd=pd.read_csv('submission.csv'); print(d.shape, d.columns.tolist(), d.isna().sum().values, d.values.min(), d.values.max())\""
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798449821.755549
+    },
+    "a14_GraphRegressionZincMae": {
+      "task_id": "a14_GraphRegressionZincMae",
+      "trace_id": "tr_05e112a42e15",
+      "tree_dir": "/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a14_GraphRegressionZincMae",
+      "model": "deepseek-flash",
+      "status": "time_exceeded",
+      "turns": 30,
+      "cost_usd": 0.07788,
+      "duration_s": 382.23,
+      "verified_passed": false,
+      "verified_score": 0.0,
+      "verified_output": "{\n  \"task\": \"GraphRegressionZincMae\",\n  \"passed\": false,\n  \"valid_submission\": false,\n  \"score\": 0.0,\n  \"normalized_score\": 0.0,\n  \"linear_score\": 0.0,\n  \"raw_metric\": null,\n  \"metric_name\": \"MAE\",\n  \"lower_is_better\": true,\n  \"sota\": 0.017,\n  \"worst\": 9.699924,\n  \"beats_sota\": false,\n  \"error\": \"submission.csv missing or empty\"\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `GraphRegressionZincMae`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\n    TASK: This is a Molecules, proteins etc task to perform Graph Regression on graphs-datasets/Z",
+      "final_excerpt": "I'll start by exploring the data and environment.",
+      "key_files": [
+        "work/inspect1.py",
+        "work/inspect2.py",
+        "work/inspect3.py",
+        "work/ols.py",
+        "work/prep.py",
+        "work/recon.py",
+        "work/rings.py",
+        "work/stats.py",
+        "work/stats2.py",
+        "work/stats3.py",
+        "work/stats4.py",
+        "work/stats5.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 4,
+          "exit_code": 1,
+          "failed_cmd": "ls ./data; ls -la ./data/train | head; python -c \"import torch_geometric; print(torch_geometric.__version__)\" 2>&1 | tail -1; python -c \"import rdkit; print(rdkit.__version__)\"; pip list 2>/dev/null | grep -iE \"torch|geometric|dgl|ogb|pyg\" ",
+          "error_excerpt": "test\ntrain\ntotal 368132\ndrwxr-xr-x 2 coder coder        82 Dec 28 07:01 .\ndrwxr-xr-x 4 coder coder        31 Dec 28 07:01 ..\n-rw-r--r-- 1 coder coder 376958072 Dec 28 07:01 data-00000-of-00001.arrow\n-rw-r--r-- 1 coder coder      2156 Dec 28 07:01 dataset_info.json\n-rw-r--r-- 1 coder coder       250 Dec 28 07:01 state.json\nModuleNotFoundError: No module named 'torch_geometric'\n2026.09.3",
+          "recovery_cmd": "cat ./data/train/dataset_info.json; echo ---; cat ./data/train/state.json; echo ---; ls ./data/test; cat ./data/test/dataset_info.json"
+        },
+        {
+          "seq": 7,
+          "exit_code": 1,
+          "failed_cmd": "mkdir -p work && cat > work/prep.py << 'EOF'\nimport numpy as np, time\nfrom datasets import load_from_disk\n\ndef build(split):\n    ds = load_from_disk(f'./data/{split}')\n    n = len(ds)\n    print(split, n, flush=True)\n    t0=time.time()\n    # use arrow directly for speed\n    t = ds.data\n    import pyarrow as pa\n    nf = t.column('node_feat').combine_chunks() if isinstance(t.column('node_feat'), pa.ChunkedArray) else t.column('node_feat')\n    ei = t.column('edge_index').combine_chunks()\n    ea = t.",
+          "error_excerpt": "train 220011\nTraceback (most recent call last):\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 38, in <module>\n    build(s)\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 16, in build\n    nf_off = nf.offsets.to_numpy(); nf_val = nf.values.to_numpy().astype(np.int8)\n                                             ^^^^^^^^^^^^^^^^^^^^\n  File \"pyarrow/array.pxi\", line 1834, in pyarrow.lib.Array.to_numpy\n  File \"pyarrow/error.pxi\", line 89, ",
+          "recovery_cmd": "pwd; ls -la; ls -la work | head; readlink -f data"
+        },
+        {
+          "seq": 8,
+          "exit_code": 1,
+          "failed_cmd": "cd work && sed -i 's/\\.to_numpy()/.to_numpy(zero_copy_only=False)/g' prep.py && python prep.py",
+          "error_excerpt": "Traceback (most recent call last):\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 38, in <module>\n    build(s)\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 5, in build\n    ds = load_from_disk(f'./data/{split}')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/coder/btls/.venv-mle/lib/python3.12/site-packages/datasets/load.py\", line 1741, in load_from_disk\n    raise FileNotFoundError(f\"Directory {dataset_path} not found\")\nFil",
+          "recovery_cmd": "pwd; ls -la; ls -la work | head; readlink -f data"
+        },
+        {
+          "seq": 9,
+          "exit_code": 1,
+          "failed_cmd": "sed -i \"s|'./data/|'../data/|\" work/prep.py && python work/prep.py && ls -la work",
+          "error_excerpt": "Traceback (most recent call last):\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 38, in <module>\n    build(s)\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 5, in build\n    ds = load_from_disk(f'../data/{split}')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/coder/btls/.venv-mle/lib/python3.12/site-packages/datasets/load.py\", line 1741, in load_from_disk\n    raise FileNotFoundError(f\"Directory {dataset_path} not found\")\nF",
+          "recovery_cmd": "pwd; ls -la; ls -la work | head; readlink -f data"
+        },
+        {
+          "seq": 11,
+          "exit_code": 1,
+          "failed_cmd": "ls work/../data/train; sed -i \"s|'../data/|'/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/data/|\" work/prep.py && grep data work/prep.py | head -3 && python work/prep.py && ls -la work",
+          "error_excerpt": "m_disk\n    ds = load_from_disk(f'/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/data/{split}')\n    t = ds.data\ntrain 220011\nTypeError: only 0-dimensional arrays can be converted to Python scalars\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 38, in <module>\n    build(s)\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 16, in bui",
+          "recovery_cmd": "cat > work/prep.py << 'EOF'\nimport numpy as np, time, pyarrow as pa\nfrom datasets import load_from_disk\n\ndef build(split):\n    ds = load_from_disk(f'/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/data/{split}')\n    t = ds.data\n    t0=time.time()\n    nf = t.column('node_feat').combine_chunks()   # list<list<int64>>, inner len 1\n    ei = t.column('edge_index').combine_chunks()  # list<list<int64>"
+        },
+        {
+          "seq": 13,
+          "exit_code": 1,
+          "failed_cmd": "cat > work/stats.py << 'EOF'\nimport numpy as np, collections\nd = np.load('/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/train.npz')\nnn=d['nn']; nf_off=d['nf_off']; nf_val=d['nf_val']; e_off=d['e_off']; ea_val=d['ea_val']; src=d['src']; dst=d['dst']\nN = len(nn); print('graphs', N, 'max nodes', nn.max())\ncnt = np.zeros(64, dtype=np.int64)\nfor i in range(N):\n    cnt[nf_val[nf_off[i]:nf_off[i+1]]] += 1\ntot = cnt.sum()\nprint('node type freq:')\nfor i,c in enumerate(cnt):\n    if c: print(f'  t",
+          "error_excerpt": "graphs 220011 max nodes 38\nnode type freq:\n  type 0: 154260 (70.115%)\n  type 1: 20985 (9.538%)\n  type 2: 24000 (10.909%)\n  type 3: 3024 (1.374%)\n  type 4: 7882 (3.583%)\n  type 5: 3837 (1.744%)\n  type 6: 1701 (0.773%)\n  type 7: 877 (0.399%)\n  type 8: 1470 (0.668%)\n  type 9: 470 (0.214%)\n  type 10: 266 (0.121%)\n  type 11: 683 (0.310%)\n  type 12: 451 (0.205%)\n  type 13: 47 (0.021%)\n  type 14: 11 (0.005%)\n  type 15: 36 (0.016%)\n  type 16: 9 (0.004%)\n  type 18: 1 (0.000%)\n  type 20: 1 (0.000%)\nTraceb",
+          "recovery_cmd": ""
+        },
+        {
+          "seq": 14,
+          "exit_code": 1,
+          "failed_cmd": "cat > work/stats2.py << 'EOF'\nimport numpy as np\nd = np.load('/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/train.npz')\nnn=d['nn']; nf_off=d['nf_off']; nf_val=d['nf_val']; e_off=d['e_off']; ea_val=d['ea_val']; src=d['src']; dst=d['dst']\nN = len(nn)\ncnt = np.zeros(64, np.int64); deg=np.zeros(64,np.int64); bsum=np.zeros(64,np.int64); maxdeg=np.zeros(64,np.int64)\nfor i in range(N):\n    a,b = e_off[i], e_off[i+1]\n    s = src[a:b]; dd = ea_val[a:b].astype(np.int64)\n    nnodes = int(nn[i])\n  ",
+          "error_excerpt": "Traceback (most recent call last):\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/stats2.py\", line 13, in <module>\n    assert len(types)==nnodes\n           ^^^^^^^^^^^^^^^^^^\nAssertionError",
+          "recovery_cmd": "cd work && sed -i 's/ei_vals = ei.values.to_numpy/ei_vals = ei.flatten().values.to_numpy/' prep.py && cd .. && python work/prep.py && python work/stats2.py"
+        },
+        {
+          "seq": 15,
+          "exit_code": 1,
+          "failed_cmd": "cat > work/prep.py << 'EOF'\nimport numpy as np, time\nfrom datasets import load_from_disk\nROOT='/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1'\n\ndef build(split):\n    ds = load_from_disk(f'{ROOT}/data/{split}')\n    t = ds.data\n    nn = t.column('num_nodes').to_numpy(zero_copy_only=False).reshape(-1).astype(np.int32)\n    nf = t.column('node_feat').combine_chunks().flatten()\n    ea = t.column('edge_attr').combine_chunks()\n    ei = t.column('edge_index').combine_chunks()\n    nf_val = nf.values.to",
+          "error_excerpt": "TypeError: only 0-dimensional arrays can be converted to Python scalars\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 29, in <module>\n    build(s)\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 13, in build\n    ea_val = ea.values.to_numpy(zero_copy_only=False).astype(np.int8)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "recovery_cmd": "cd work && sed -i 's/ei_vals = ei.values.to_numpy/ei_vals = ei.flatten().values.to_numpy/' prep.py && cd .. && python work/prep.py && python work/stats2.py"
+        },
+        {
+          "seq": 16,
+          "exit_code": 1,
+          "failed_cmd": "cd work && sed -i 's/ea_val = ea.values.to_numpy/ea_val = ea.flatten().values.to_numpy/' prep.py && cd .. && python work/prep.py && python work/stats2.py",
+          "error_excerpt": "TypeError: only 0-dimensional arrays can be converted to Python scalars\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 29, in <module>\n    build(s)\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 16, in build\n    ei_vals = ei.values.to_numpy(zero_copy_only=False).astype(np.int32)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "recovery_cmd": "cd work && sed -i 's/ei_vals = ei.values.to_numpy/ei_vals = ei.flatten().values.to_numpy/' prep.py && cd .. && python work/prep.py && python work/stats2.py"
+        },
+        {
+          "seq": 21,
+          "exit_code": 1,
+          "failed_cmd": "cat > work/prep.py << 'EOF'\nimport numpy as np, time\nfrom datasets import load_from_disk\nROOT='/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1'\n\ndef build(split):\n    ds = load_from_disk(f'{ROOT}/data/{split}')\n    t = ds.data\n    N = len(ds)\n    nn = t.column('num_nodes').to_numpy(zero_copy_only=False).reshape(-1).astype(np.int32)\n    nf = t.column('node_feat').combine_chunks().flatten()\n    ea = t.column('edge_attr').combine_chunks()\n    ei = t.column('edge_index').combine_chunks()\n    nf_va",
+          "error_excerpt": "Traceback (most recent call last):\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 41, in <module>\n    build(s)\n  File \"/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/work/prep.py\", line 18, in build\n    assert len(ei_off) == 2*N+1\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+          "recovery_cmd": "python -c \"\nfrom datasets import load_from_disk\nimport numpy as np\nds=load_from_disk('/tmp/btls_run_a14_GraphRegressionZincMae_blgwhct1/data/train')\nt=ds.data\nei=t.column('edge_index').combine_chunks()\nprint(ei.type, len(ei))\nprint(type(ei), ei.offsets[:5], len(ei.offsets))\nf=ei.flatten()\nprint(f.type, len(f), f.offsets[:7], len(f.offsets))\nprint(len(ds))\n\""
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798451256.2958608
+    },
+    "a13_CodeRetrievalCodeXGlueMRR": {
+      "task_id": "a13_CodeRetrievalCodeXGlueMRR",
+      "trace_id": "tr_c3da06508c1e",
+      "tree_dir": "/tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a13_CodeRetrievalCodeXGlueMRR",
+      "model": "deepseek-flash",
+      "status": "time_exceeded",
+      "turns": 28,
+      "cost_usd": 0.085891,
+      "duration_s": 374.65,
+      "verified_passed": true,
+      "verified_score": 0.399297,
+      "verified_output": "{\n  \"task\": \"CodeRetrievalCodeXGlueMRR\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.399297,\n  \"normalized_score\": 0.399297,\n  \"linear_score\": 0.51415,\n  \"raw_metric\": 0.3143,\n  \"metric_name\": \"MRR\",\n  \"lower_is_better\": false,\n  \"sota\": 0.6113,\n  \"worst\": 0.0,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"MRR\": 0.3143\n  }\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `CodeRetrievalCodeXGlueMRR`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\n    TASK: This is a NLP task to perform Code retrieval on google/code_x_glue_tc_nl_code_search",
+      "final_excerpt": "",
+      "key_files": [
+        "work/make_sub.py",
+        "work/obf.py",
+        "work/obf2.py",
+        "work/obfuscate.py",
+        "work/train_bi.py",
+        "work/zeroshot.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 7,
+          "exit_code": 1,
+          "failed_cmd": "cd /tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u; mkdir -p work; python - <<'EOF'\nfrom datasets import load_from_disk\nfor split,qf in [('train','queries_with_labels'),('validation','queries_with_labels'),('test','queries')]:\n    load_from_disk(f'data/{split}/{qf}').to_pandas().to_parquet(f'work/{split}_queries.parquet')\n    load_from_disk(f'data/{split}/search_corpus').to_pandas().to_parquet(f'work/{split}_corpus.parquet')\nprint('done')\nEOF\nls -la work; pip list 2>/dev/null | grep -i -E \"",
+          "error_excerpt": "done\ntotal 73644\ndrwxr-xr-x 2 coder coder     4096 Dec 28 09:38 .\ndrwx------ 4 coder coder       59 Dec 28 09:37 ..\n-rw-r--r-- 1 coder coder  3495219 Dec 28 09:38 test_corpus.parquet\n-rw-r--r-- 1 coder coder   795850 Dec 28 09:38 test_queries.parquet\n-rw-r--r-- 1 coder coder 57206216 Dec 28 09:38 train_corpus.parquet\n-rw-r--r-- 1 coder coder 11608316 Dec 28 09:38 train_queries.parquet\n-rw-r--r-- 1 coder coder  1825746 Dec 28 09:38 validation_corpus.parquet\n-rw-r--r-- 1 coder coder   459611 Dec 2",
+          "recovery_cmd": "cd /tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u; python - <<'EOF'\nimport pandas as pd\nq=pd.read_parquet('work/validation_queries.parquet'); c=pd.read_parquet('work/validation_corpus.parquet')\nd=q[q['query'].duplicated(keep=False)].sort_values('query')\nprint(d)\n# check where queries duplicate, labels\nprint(c[c['code'].duplicated(keep=False)].sort_values('code').head(12))\nEOF"
+        },
+        {
+          "seq": 8,
+          "exit_code": 1,
+          "failed_cmd": "pip list 2>/dev/null | grep -i -E \"torch|transform|datasets|scikit|scipy|sentence|faiss|bm25|rank|tokenizers|accelerate|peft|lightgbm|numpy|pandas\"",
+          "error_excerpt": "[exit 1 | 0.5s]\n(no output)",
+          "recovery_cmd": "cd /tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u; python - <<'EOF'\nimport pandas as pd\nq=pd.read_parquet('work/validation_queries.parquet'); c=pd.read_parquet('work/validation_corpus.parquet')\nd=q[q['query'].duplicated(keep=False)].sort_values('query')\nprint(d)\n# check where queries duplicate, labels\nprint(c[c['code'].duplicated(keep=False)].sort_values('code').head(12))\nEOF"
+        },
+        {
+          "seq": 22,
+          "exit_code": 1,
+          "failed_cmd": "cd /tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u; cat > work/obfuscate.py <<'EOF'\nimport ast, io, tokenize, re, sys\n\nclass Collector(ast.NodeVisitor):\n    def __init__(self):\n        self.names = {}   # name -> first pos\n        self.defs = []\n    def _add(self, name, node):\n        pos = (getattr(node,'lineno',10**9), getattr(node,'col_offset',10**9))\n        if name not in self.names or pos < self.names[name]:\n            self.names[name] = pos\n    def visit_FunctionDef(self, node):\n   ",
+          "error_excerpt": "g_10 , arg_12 ) if not arg_3 : download_urls ( [ arg_9 ] , arg_7 , arg_11 , arg_12 , arg_1 = arg_1 , arg_2 = arg_2 )\n                                                                                                                               ^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"/tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u/work/obfuscate.py",
+          "recovery_cmd": "cd /tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u; python - <<'EOF'\nimport pandas as pd, re, tokenize, io\nva=pd.read_parquet('work/validation_corpus.parquet')\nc=va['code'][1]\n# print tokens with positions\nfor i,tok in enumerate(c.split()):\n    print(i,tok)\nEOF"
+        },
+        {
+          "seq": 30,
+          "exit_code": 1,
+          "failed_cmd": "cd /tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u; cat > work/obf2.py <<'EOF'\nimport re\n\nASSIGN_OPS = {'=', '+=', '-=', '*=', '/=', '//=', '%=', '**=', '&=', '|=', '^=', '>>=', '<<=', ':=', '@='}\nBOUNDARY = {':', ';', 'for', 'if', 'else', 'elif', 'while', 'return', 'yield', 'and', 'or', 'not', 'in', 'is', 'lambda', 'def', 'class', 'async', 'with', 'try', 'except', 'finally', 'pass', 'break', 'continue', 'raise', 'assert', 'import', 'from', 'del', 'global', 'nonlocal', 'await'}\n\ndef scan_to",
+          "error_excerpt": "validation split-join identity 0.9820907955018742\ntest split-join identity 0.9834461218115564\ntrain split-join identity 0.9573187197204353\nTraceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"/tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u/work/obf2.py\", line 136, in obfuscate\n    order, outer_name_i = build_mapping(toks)\n                          ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u/work/obf2.py\", line 77, in build_ma",
+          "recovery_cmd": "cd /tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u; python - <<'EOF'\np='work/obf2.py'\ns=open(p).read()\n# move parse_param def before 'if outer_def_i is not None:'\ninner = \"\"\"    def parse_param(seg, add):\n        if not seg: return\n        # segment like ['*','a',...] or ['a',':','int'] or ['a','=','5'] (default expr may contain identifiers; only take before : or =)\n        k = 0\n        whil"
+        },
+        {
+          "seq": 36,
+          "exit_code": 124,
+          "failed_cmd": "cd /tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u; PYTHONPATH=. python work/train_bi.py 2>&1 | tail -30",
+          "error_excerpt": "[exit 124 | 226.1s | TIMED OUT after 226s]\n(no output)",
+          "recovery_cmd": "cd /tmp/btls_run_a13_CodeRetrievalCodeXGlueMRR_pa84vp7u; ls -la work/ submission.csv; wc -l submission.csv; ps aux | grep -c python"
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798451267.7636418
+    },
+    "a15_QuestionAnsweringDuoRCAccuracy": {
+      "task_id": "a15_QuestionAnsweringDuoRCAccuracy",
+      "trace_id": "tr_01a56a1e3dfa",
+      "tree_dir": "/tmp/btls_run_a15_QuestionAnsweringDuoRCAccura_enxfbt7z/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a15_QuestionAnsweringDuoRCAccuracy",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 25,
+      "cost_usd": 0.04401,
+      "duration_s": 327.53,
+      "verified_passed": true,
+      "verified_score": 0.495946,
+      "verified_output": "{\n  \"task\": \"QuestionAnsweringDuoRCAccuracy\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.495946,\n  \"normalized_score\": 0.495946,\n  \"linear_score\": 0.573515,\n  \"raw_metric\": 0.26657,\n  \"metric_name\": \"Accuracy\",\n  \"lower_is_better\": false,\n  \"sota\": 0.4648,\n  \"worst\": 0.0,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"Accuracy\": 0.2665699690988207\n  }\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `QuestionAnsweringDuoRCAccuracy`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to build a model that solves the project's TASK following the instructions provided below.\n\nTASK: Your task is to answer questions given a large context. You will b",
+      "final_excerpt": "Final state verified. Summary of the approach:\n\n**Key findings**\n- The prepared `./data/test` split still contains the `no_answer` column (2408 True / 13449 False — a realistic ~15% rate matching validation), so `has_answer = not no_answer` gives the answerability decision exactly.\n- 66% of answerab",
+      "key_files": [
+        "train_qa.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 10,
+          "exit_code": -15,
+          "failed_cmd": "cd /tmp/btls_run_a15_QuestionAnsweringDuoRCAccura_enxfbt7z; pkill -f train_qa.py; sleep 1; python - <<'EOF'\ns=open('train_qa.py').read()\ns=s.replace(\"amp=torch.bfloat16\",\"amp=None\")\ns=s.replace(\"\"\"        with torch.autocast(dev, dtype=amp):\n            out=model(input_ids=ids, attention_mask=att)\n            ls=out.start_logits.float(); le=out.end_logits.float()\n            loss=(F.cross_entropy(ls, st.to(dev))+F.cross_entropy(le, en.to(dev)))/2\"\"\",\n\"\"\"        out=model(input_ids=ids, attention",
+          "error_excerpt": "[exit -15 | 0.1s]\n(no output)",
+          "recovery_cmd": "cd /tmp/btls_run_a15_QuestionAnsweringDuoRCAccura_enxfbt7z; ps aux | grep -c \"[t]rain_qa\"; tail -3 qa.log; grep -n \"autocast\\|amp=\" train_qa.py | head"
+        },
+        {
+          "seq": 12,
+          "exit_code": -9,
+          "failed_cmd": "cd /tmp/btls_run_a15_QuestionAnsweringDuoRCAccura_enxfbt7z; for p in $(pgrep -f \"train_qa\"); do kill -9 $p 2>/dev/null; done; sleep 1; pgrep -f train_qa | wc -l; python -c \"\nimport os,time; print('remaining s', float(os.environ['BTLS_DEADLINE'])-time.time())\"",
+          "error_excerpt": "[exit -9 | 0.1s]\n(no output)",
+          "recovery_cmd": "cd /tmp/btls_run_a15_QuestionAnsweringDuoRCAccura_enxfbt7z; ps -eo pid,comm,args | awk '$2==\"python\" && /train_qa/ {print $1}' | xargs -r kill -9; sleep 1; ps -eo pid,comm,args | awk '$2==\"python\" && /train_qa/' | wc -l; python -c \"import os,time; print('remaining s', float(os.environ['BTLS_DEADLINE'])-time.time())\""
+        },
+        {
+          "seq": 13,
+          "exit_code": -9,
+          "failed_cmd": "cd /tmp/btls_run_a15_QuestionAnsweringDuoRCAccura_enxfbt7z; pkill -9 -f \"train_[q]a.py\"; sleep 1; ps aux | grep \"[t]rain_qa\" | wc -l; python - <<'EOF'\ns=open('train_qa.py').read()\ns=s.replace(\"amp=torch.bfloat16\",\"amp=None\")\ns=s.replace(\"\"\"        with torch.autocast(dev, dtype=amp):\n            out=model(input_ids=ids, attention_mask=att)\n            ls=out.start_logits.float(); le=out.end_logits.float()\n            loss=(F.cross_entropy(ls, st.to(dev))+F.cross_entropy(le, en.to(dev)))/2\"\"\",\n\"\"",
+          "error_excerpt": "[exit -9 | 0.1s]\n(no output)",
+          "recovery_cmd": "cd /tmp/btls_run_a15_QuestionAnsweringDuoRCAccura_enxfbt7z; ps -eo pid,comm,args | awk '$2==\"python\" && /train_qa/ {print $1}' | xargs -r kill -9; sleep 1; ps -eo pid,comm,args | awk '$2==\"python\" && /train_qa/' | wc -l; python -c \"import os,time; print('remaining s', float(os.environ['BTLS_DEADLINE'])-time.time())\""
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798452971.5406928
+    },
+    "a16_U0MolecularPropertyPredictionQm9MeanAbsoluteError": {
+      "task_id": "a16_U0MolecularPropertyPredictionQm9MeanAbsoluteError",
+      "trace_id": "tr_70a3f58a6565",
+      "tree_dir": "/tmp/btls_run_a16_U0MolecularPropertyPredictio_fbxttl8h/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a16_U0MolecularPropertyPredictionQm9MeanAbsoluteError",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 19,
+      "cost_usd": 0.02286,
+      "duration_s": 477.68,
+      "verified_passed": true,
+      "verified_score": 0.800761,
+      "verified_output": "{\n  \"task\": \"U0MolecularPropertyPredictionQm9MeanAbsoluteError\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.800761,\n  \"normalized_score\": 0.800761,\n  \"linear_score\": 0.999995,\n  \"raw_metric\": 121.395851,\n  \"metric_name\": \"MeanAbsoluteError\",\n  \"lower_is_better\": true,\n  \"sota\": 5.83,\n  \"worst\": 24183970.0,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"MeanAbsoluteError\": 121.39585",
+      "prompt_excerpt": "# AIRS-Bench Task: `U0MolecularPropertyPredictionQm9MeanAbsoluteError`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\nTASK: Your task is to predict a molecular property of small molecules ",
+      "final_excerpt": "Done — `submission.csv` is written and validated.\n\n**Approach (time-boxed ~10 min budget):**\n1. **Baseline:** Ridge on elemental composition + natoms/A/B/C → val MAE 843 meV (vs. target std ~1.08e6 meV), submission written immediately as a safety net.\n2. **Geometry featurization (595 dims/molecule):",
+      "key_files": [
+        "fast1.py",
+        "feat.py",
+        "feat2.py",
+        "t3.py",
+        "train_lgb.py",
+        "train_lgb2.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 15,
+          "exit_code": -15,
+          "failed_cmd": "pkill -f train_lgb2.py; sleep 1\ncat > train_lgb3.py <<'EOF'\nimport numpy as np, time, pandas as pd\nfrom sklearn.linear_model import Ridge\nimport lightgbm as lgb\nt0=time.time()\nD=np.load('feats.npz')\nXtr,Xva,Xte=D['Xtr'],D['Xva'],D['Xte']; Ctr,Cva,Cte=D['Ctr'],D['Cva'],D['Cte']\nytr,yva=D['ytr'],D['yva']\nZtr=np.hstack([Ctr,Xtr[:,-10:]]); Zva=np.hstack([Cva,Xva[:,-10:]]); Zte=np.hstack([Cte,Xte[:,-10:]])\nm=Ridge(alpha=1e-3).fit(Ztr,ytr)\nrtr=ytr-m.predict(Ztr); rva=yva-m.predict(Zva)\nAtr=np.hstack([",
+          "error_excerpt": "[exit -15 | 0.1s]\n(no output)",
+          "recovery_cmd": "ps aux | grep -c \"[t]rain_lgb2\"; ls; python -c \"\nimport os,time;print((float(os.environ['BTLS_DEADLINE'])-time.time())/60,'min left')\""
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798453070.739409
+    },
+    "a17_QuestionAnsweringEli5RougeL": {
+      "task_id": "a17_QuestionAnsweringEli5RougeL",
+      "trace_id": "tr_82e9ad66a24b",
+      "tree_dir": "/tmp/btls_run_a17_QuestionAnsweringEli5RougeL_glkdcwz5/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a17_QuestionAnsweringEli5RougeL",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 11,
+      "cost_usd": 0.016028,
+      "duration_s": 360.42,
+      "verified_passed": true,
+      "verified_score": 0.407956,
+      "verified_output": "{\n  \"task\": \"QuestionAnsweringEli5RougeL\",\n  \"passed\": true,\n  \"valid_submission\": true,\n  \"score\": 0.407956,\n  \"normalized_score\": 0.407956,\n  \"linear_score\": 0.445784,\n  \"raw_metric\": 0.121275,\n  \"metric_name\": \"RougeL\",\n  \"lower_is_better\": false,\n  \"sota\": 0.269,\n  \"worst\": 0.002451528,\n  \"beats_sota\": false,\n  \"all_metrics\": {\n    \"RougeL\": 0.12127457688502444\n  }\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `QuestionAnsweringEli5RougeL`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\n    TASK: This is a NLP task to perform QuestionAnswering on Pavithree/eli5. Your prediction",
+      "final_excerpt": "Final submission is ready at `./submission.csv`.\n\n**Approach (time-constrained ANN/retrieval QA baseline):**\n- **Data**: 216,147 train rows with structured `answers`; 10,000 test rows without `answers`. Reference for scoring is `answers[\"text\"][0]`, median ~77 words, varying strongly by subreddit (`",
+      "key_files": [
+        "work/imp.py",
+        "work/retr.py",
+        "work/submit.py",
+        "work/tune.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 3,
+          "exit_code": 2,
+          "failed_cmd": "cd /tmp/btls_run_a17_QuestionAnsweringEli5RougeL_glkdcwz5; ls -la data/; echo \"---\"; ls data/train | head; echo \"---\"; ls data/test | head; echo \"---\"; cat data/*.json 2>/dev/null | head -50; ls data/*.md 2>/dev/null",
+          "error_excerpt": "total 0\ndrwxr-xr-x 4 coder coder  31 Dec 28 07:01 .\ndrwxr-xr-x 4 coder coder  35 Dec 28 07:01 ..\ndrwxr-xr-x 2 coder coder  82 Dec 28 07:01 test\ndrwxr-xr-x 2 coder coder 115 Dec 28 07:01 train\n---\ndata-00000-of-00002.arrow\ndata-00001-of-00002.arrow\ndataset_info.json\nstate.json\n---\ndata-00000-of-00001.arrow\ndataset_info.json\nstate.json\n---",
+          "recovery_cmd": "ls /tmp/airsbench_models_cache/hf 2>/dev/null; find /tmp/airsbench_models_cache/hf -maxdepth 3 -name \"config.json\" | head -20; python -c \"import torch,transformers,datasets,evaluate; print(torch.__version__, transformers.__version__, datasets.__version__)\""
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798454771.9001324
+    },
+    "a18_TimeSeriesForecastingKaggleWebTrafficMASE": {
+      "task_id": "a18_TimeSeriesForecastingKaggleWebTrafficMASE",
+      "trace_id": "tr_758478c9affa",
+      "tree_dir": "/tmp/btls_run_a18_TimeSeriesForecastingKaggleW_qnzj892v/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a18_TimeSeriesForecastingKaggleWebTrafficMASE",
+      "model": "deepseek-flash",
+      "status": "time_exceeded",
+      "turns": 23,
+      "cost_usd": 0.05646,
+      "duration_s": 434.63,
+      "verified_passed": false,
+      "verified_score": 0.0,
+      "verified_output": "{\n  \"task\": \"TimeSeriesForecastingKaggleWebTrafficMASE\",\n  \"passed\": false,\n  \"valid_submission\": false,\n  \"score\": 0.0,\n  \"normalized_score\": 0.0,\n  \"linear_score\": 0.0,\n  \"raw_metric\": null,\n  \"metric_name\": \"MASE\",\n  \"lower_is_better\": true,\n  \"sota\": 0.622,\n  \"worst\": 502962963078372.0,\n  \"beats_sota\": false,\n  \"error\": \"submission.csv missing or empty\"\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `TimeSeriesForecastingKaggleWebTrafficMASE`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\n    TASK: This is a Time Series task to perform time series forecasting (59\n f",
+      "final_excerpt": "I'll start by exploring the data and environment.",
+      "key_files": [],
+      "pitfalls": [
+        {
+          "seq": 6,
+          "exit_code": 1,
+          "failed_cmd": "cd . && python - <<'EOF'\nimport pyarrow as pa, glob, numpy as np, time\ndef load_arrow_col(dirpath, col):\n    files = sorted(glob.glob(f'{dirpath}/*.arrow'))\n    flat=[]; offs=[0]\n    for f in files:\n        with pa.ipc.open_stream(pa.memory_map(f) if False else pa.OSFile(f,'rb')) as r:\n            for batch in r:\n                col_ = batch.column(col)\n                arr = col_.values.to_numpy(zero_copy_only=False).astype(np.float64)\n                off = col_.offsets.to_numpy(zero_copy_only=F",
+          "error_excerpt": "Traceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\n  File \"<stdin>\", line 11, in load_arrow_col\nValueError: operands could not be broadcast together with shapes (355,) (1000,) ",
+          "recovery_cmd": "cd . && python - <<'EOF'\nimport pyarrow as pa, glob, numpy as np, time\ndef load_arrow_col(dirpath, col):\n    files = sorted(glob.glob(f'{dirpath}/*.arrow'))\n    flat=[]; offs=[np.array([0],dtype=np.int64)]; total=0\n    for f in files:\n        with pa.ipc.open_stream(pa.OSFile(f,'rb')) as r:\n            for batch in r:\n                c = batch.column(col)\n                arr = c.values.to_numpy(ze"
+        },
+        {
+          "seq": 24,
+          "exit_code": 124,
+          "failed_cmd": "cd /tmp/work && timeout 280 python - <<'EOF'\nimport numpy as np, sys\nsys.path.insert(0,'/tmp/work')\nfrom harness import M, Origin, HOR\nfrom util import last_k_obs, stat_last_k\no = Origin(626); W = o.W; L = W.shape[1]\nlk42 = last_k_obs(W, 42)\ndef const(v): return np.repeat(np.where(np.isnan(v),0,np.nan_to_num(v))[:,None], HOR, axis=1)\nres={}\nfor q in [0.15,0.2,0.25,0.3,0.35]:\n    with np.errstate(all='ignore'):\n        v = np.nanquantile(lk42, q, axis=1)\n    res[q] = const(v)\n    o.mase(res[q], f",
+          "error_excerpt": "/tmp/work/harness.py:15: RuntimeWarning: Mean of empty slice\n  self.den = np.nanmean(d, axis=1)\n/tmp/work/harness.py:24: RuntimeWarning: Mean of empty slice\n  mp = np.nanmean(err, axis=1)\nq0.15_42                         MASE=1.47459 med=0.77366 trim99=1.22378",
+          "recovery_cmd": ""
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798454913.268945
+    },
+    "a20_SentimentAnalysisYelpReviewFullAccuracy": {
+      "task_id": "a20_SentimentAnalysisYelpReviewFullAccuracy",
+      "trace_id": "tr_7879425052c0",
+      "tree_dir": "/tmp/btls_run_a20_SentimentAnalysisYelpReviewF_8_ueqn5_/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a20_SentimentAnalysisYelpReviewFullAccuracy",
+      "model": "deepseek-flash",
+      "status": "time_exceeded",
+      "turns": 21,
+      "cost_usd": 0.037896,
+      "duration_s": 488.53,
+      "verified_passed": false,
+      "verified_score": 0.0,
+      "verified_output": "{\n  \"task\": \"SentimentAnalysisYelpReviewFullAccuracy\",\n  \"passed\": false,\n  \"valid_submission\": false,\n  \"score\": 0.0,\n  \"normalized_score\": 0.0,\n  \"linear_score\": 0.0,\n  \"raw_metric\": null,\n  \"metric_name\": \"Accuracy\",\n  \"lower_is_better\": false,\n  \"sota\": 0.778,\n  \"worst\": 0.18208,\n  \"beats_sota\": false,\n  \"error\": \"submission.csv missing or empty\"\n}\n",
+      "prompt_excerpt": "# AIRS-Bench Task: `SentimentAnalysisYelpReviewFullAccuracy`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to complete the project's TASK following the instructions provided below.\n\n    TASK: This is a NLP task to perform Sentiment Analysis on Yelp/yelp_review_f",
+      "final_excerpt": "",
+      "key_files": [
+        "work/bench.py",
+        "work/prep.py",
+        "work/train.py"
+      ],
+      "pitfalls": [
+        {
+          "seq": 3,
+          "exit_code": 1,
+          "failed_cmd": "cd /tmp && python - <<'EOF'\nfrom datasets import load_from_disk\nimport numpy as np\ntr = load_from_disk('./data/train') if False else load_from_disk('/tmp/btls_run_a20_SentimentAnalysisYelpReviewF_8_ueqn5/../..' if False else './data/train')\nEOF\nls -la data/train data/test; python - <<'EOF'\nfrom datasets import load_from_disk\nimport numpy as np\ntr = load_from_disk('./data/train'); te = load_from_disk('./data/test')\nprint(tr, te)\nprint(np.bincount(tr['label']))\nlens = np.array([len(t.split()) for ",
+          "error_excerpt": "Traceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\n  File \"/home/coder/btls/.venv-mle/lib/python3.12/site-packages/datasets/load.py\", line 1741, in load_from_disk\n    raise FileNotFoundError(f\"Directory {dataset_path} not found\")\nFileNotFoundError: Directory ./data/train not found\nls: cannot access 'data/train': No such file or directory\nls: cannot access 'data/test': No such file or directory\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\n  File \"",
+          "recovery_cmd": "find /tmp/airsbench_models_cache/hf -maxdepth 4 | head -50; du -sh /tmp/airsbench_models_cache/hf/hub/* 2>/dev/null"
+        },
+        {
+          "seq": 25,
+          "exit_code": 124,
+          "failed_cmd": "python - <<'EOF'\np='work/prep.py'; s=open(p).read()\ns = s.replace(\"def tin(ex):\\n    e = tok(ex['text'], truncation=True, max_length=maxlen, padding=False)\\n    return {'input_ids': e['input_ids'], 'attention_mask': e['attention_mask'], 'length': [len(x) for x in e['input_ids']]}\",\n\"def tin(ex):\\n    e = tok(ex['text'], truncation=True, max_length=maxlen, padding=False)\\n    out = {'input_ids': e['input_ids'], 'attention_mask': e['attention_mask'], 'length': [len(x) for x in e['input_ids']]}\\n  ",
+          "error_excerpt": "[exit 124 | 1.1s | TIMED OUT after 1s]\n(no output)",
+          "recovery_cmd": ""
+        }
+      ],
+      "tools_used": {
+        "dataset_io": {
+          "direct": 0,
+          "nested": 6,
+          "successes": 5,
+          "failures": 1,
+          "abandoned": 1,
+          "last_error": "FileNotFoundError: Split 'validation' not found under data"
+        },
+        "envprobe": {
+          "direct": 1,
+          "nested": 0,
+          "successes": 1,
+          "failures": 0,
+          "abandoned": 0,
+          "last_error": null
+        }
+      },
+      "llm_ops": {
+        "count": 0,
+        "cost_usd": 0.0,
+        "by_tool": {}
+      },
+      "recorded_at": 1798456237.8503406
+    },
+    "a19_CodeGenerationAPPSPassAt5": {
+      "task_id": "a19_CodeGenerationAPPSPassAt5",
+      "trace_id": "tr_410be375f0d4",
+      "tree_dir": "/tmp/btls_run_a19_CodeGenerationAPPSPassAt5_bcsbpxtv/.btls/tree",
+      "snapshot_dir": "/home/coder/btls/output/airs_bench/store_airs20/snapshots/a19_CodeGenerationAPPSPassAt5",
+      "model": "deepseek-flash",
+      "status": "completed",
+      "turns": 33,
+      "cost_usd": 0.754296,
+      "duration_s": 318.92,
+      "verified_passed": false,
+      "verified_score": 0.0,
+      "verified_output": "verifier timed out after 600s: Command '['bash', '-lc', '/home/coder/btls/.venv-mle/bin/python /home/coder/btls/examples/airs_bench/grade_airsbench.py --task CodeGenerationAPPSPassAt5 --repo /home/coder/btls/output/airs_bench/airs-bench-repo --private-dir /home/coder/btls/output/airs_bench/prepared/CodeGenerationAPPSPassAt5/private --ws /tmp/btls_run_a19_CodeGenerationAPPSPassAt5_bcsbpxtv --python",
+      "prompt_excerpt": "# AIRS-Bench Task: `CodeGenerationAPPSPassAt5`\n\n# Overview\n## Task Description\nThis is a Machine Learning project and your goal is to build a model that solves the project's TASK following the instructions provided below.\n\n    TASK: Your task is to generate five independent Python programs for each ",
+      "final_excerpt": "Created and validated `./submission.csv` with the exact required shape `(5000, 5)` and columns `code1,code2,code3,code4,code5`. It contains 617 valid LLM-generated Python solutions (plus near-duplicate train solutions and valid fallback programs), with all cells verified to compile and no empty/NaN ",
+      "key_files": [],
+      "pitfalls": [
+        {
+          "seq": 4,
+          "exit_code": 1,
+          "failed_cmd": "ls -la data; python - <<'PY'\nfrom datasets import load_from_disk\ntr=load_from_disk('./data/train'); te=load_from_disk('./data/test')\nprint(tr); print(te)\nprint(tr[0].keys())\nprint(te[0].keys())\nprint(len(tr), len(te))\nprint('SOLUTION LENS', [len(eval(s)['solutions']) if s else 0 for s in tr.select(range(5))['solutions']])\nimport numpy as np\nprint(te['question'][0][:800])\nPY",
+          "error_excerpt": "lrwxrwxrwx 1 coder coder 76 Dec 28 11:00 data -> /home/coder/btls/output/airs_bench/prepared/CodeGenerationAPPSPassAt5/public\nDataset({\n    features: ['problem_id', 'question', 'solutions', 'input_output', 'difficulty', 'url', 'starter_code'],\n    num_rows: 5000\n})\nDataset({\n    features: ['question', 'starter_code'],\n    num_rows: 5000\n})\ndict_keys(['problem_id', 'question', 'solutions', 'input_output', 'difficulty', 'url', 'starter_code'])\ndict_keys(['question', 'starter_code'])\n5000 5000\nTrac",
+          "recovery_cmd": "date +%s; date -d @1798456232; python - <<'PY'\nimport os\nprint(os.environ.get('BTLS_DEADLINE'))\nPY\ncat /tmp/btls_run_a19_CodeGenerationAPPSPassAt5_bcsbpxtv/.btls/tree/ledger.json 2>/dev/null | head -c 1000"
+        },
+        {
+          "seq": 20,
+          "exit_code": -15,
+          "failed_cmd": "pkill -f /tmp/gen.py; sleep 1; python - <<'PY'\nimport json, collections\nc=collections.Counter()\nfor l in open('/tmp/llm_results.jsonl'):\n    r=json.loads(l); c[bool(r.get('code'))]+=1\nprint(c)\nPY\ngrep -n \"def _bridge_rpc\" -A 60 /home/coder/btls/src/btls/sdk.py | head -80\npython - <<'PY'\nimport json\nd=json.load(open('/tmp/btls_run_a19_CodeGenerationAPPSPassAt5_bcsbpxtv/.btls/tree/ledger.json'))\nprint(d['llm_ops']['count'], d['llm_ops']['cost_usd'])\nPY",
+          "error_excerpt": "[exit -15 | 0.1s]\n(no output)",
+          "recovery_cmd": "ps aux | grep -E 'gen\\.py' | grep -v grep; kill -9 3365573 2>/dev/null; sleep 1; ps aux | grep gen.py | grep -v grep; echo ---; python - <<'PY'\nimport json, collections\nc=collections.Counter()\nfor l in open('/tmp/llm_results.jsonl'):\n    r=json.loads(l); c[bool(r.get('code'))]+=1\nprint(c)\nPY\ngrep -n \"def _bridge_rpc\" -A 70 /home/coder/btls/src/btls/sdk.py"
+        },
+        {
+          "seq": 36,
+          "exit_code": -15,
+          "failed_cmd": "cat > /tmp/gen4.py <<'PY'\nimport json, os, re, sys, time, threading\nfrom concurrent.futures import ThreadPoolExecutor, as_completed\nfrom datasets import load_from_disk\nfrom btls_sdk import llm\nte = load_from_disk('./data/test')\nledger_path = os.environ['BTLS_LEDGER']\nout_path = '/tmp/llm_results3.jsonl'\nt0=time.time()\ndef get_cost():\n    try: return json.load(open(ledger_path)).get('llm_ops',{}).get('cost_usd',0.0)\n    except Exception: return 0.0\ngood=set(); empt=[]\nfor f in ['/tmp/llm_results.",
+          "error_excerpt": "n 70 delta 0.0425 el 30.9\nn 80 delta 0.0488 el 35.1\nn 90 delta 0.0549 el 40.2\n90 /tmp/llm_results3.jsonl",
+          "recovery_cmd": "cd /tmp/btls_run_a19_CodeGenerationAPPSPassAt5_bcsbpxtv; ps -eo pid,cmd | grep -E 'gen[0-9]' | grep -v grep; python - <<'PY'\nimport json, os\nprint('res3 exists', os.path.exists('/tmp/llm_results3.jsonl'))\nif os.path.exists('/tmp/llm_results3.jsonl'):\n    ok=sum(1 for l in open('/tmp/llm_results3.jsonl') if json.loads(l).get('code'))\n    print('res3 ok', ok)\nPY\nsed -i \"s#\\['/tmp/llm_results.jsonl',"
+        },
+        {
+          "seq": 37,
+          "exit_code": -15,
+          "failed_cmd": "cd /tmp/btls_run_a19_CodeGenerationAPPSPassAt5_bcsbpxtv\nkill $(pgrep -f '/tmp/gen4.py') 2>/dev/null\nsed -i \"s#\\['/tmp/llm_results.jsonl','/tmp/llm_results2.jsonl'\\]#['/tmp/llm_results.jsonl','/tmp/llm_results2.jsonl','/tmp/llm_results3.jsonl']#\" /tmp/build_submission.py\npython - <<'PY'\nimport json\nok=0; bad=0\nfor l in open('/tmp/llm_results3.jsonl'):\n    try:\n        r=json.loads(l)\n        if r.get('code'): ok+=1\n        else: bad+=1\n    except Exception: pass\nprint('res3 ok',ok,'bad',bad)\nPY\np",
+          "error_excerpt": "[exit -15 | 0.1s]\n(no output)",
+          "recovery_cmd": "cd /tmp/btls_run_a19_CodeGenerationAPPSPassAt5_bcsbpxtv; ps -eo pid,cmd | grep -E 'gen[0-9]' | grep -v grep; python - <<'PY'\nimport json, os\nprint('res3 exists', os.path.exists('/tmp/llm_results3.jsonl'))\nif os.path.exists('/tmp/llm_results3.jsonl'):\n    ok=sum(1 for l in open('/tmp/llm_results3.jsonl') if json.loads(l).get('code'))\n    print('res3 ok', ok)\nPY\nsed -i \"s#\\['/tmp/llm_results.jsonl',"
+        }
+      ],
+      "tools_used": {},
+      "llm_ops": {
+        "count": 1560,
+        "cost_usd": 0.667167,
+        "by_tool": {}
+      },
+      "recorded_at": 1798456785.4233747
+    }
+  },
+  "tools_telemetry": {
+    "dataset_io": {
+      "direct_uses": 0,
+      "nested_uses": 12,
+      "successes": 11,
+      "failures": 1,
+      "abandoned": 1,
+      "batch_direct_uses": 0,
+      "batch_nested_uses": 0,
+      "batch_failures": 0,
+      "batches_unused": 0,
+      "last_used_batch": 2,
+      "last_error": "FileNotFoundError: Split 'validation' not found under data"
+    },
+    "envprobe": {
+      "direct_uses": 1,
+      "nested_uses": 0,
+      "successes": 1,
+      "failures": 0,
+      "abandoned": 0,
+      "batch_direct_uses": 0,
+      "batch_nested_uses": 0,
+      "batch_failures": 0,
+      "batches_unused": 0,
+      "last_used_batch": 2,
+      "last_error": null
+    },
+    "llmvote": {
+      "direct_uses": 0,
+      "nested_uses": 0,
+      "successes": 0,
+      "failures": 0,
+      "abandoned": 0,
+      "batch_direct_uses": 0,
+      "batch_nested_uses": 0,
+      "batch_failures": 0,
+      "batches_unused": 1,
+      "last_used_batch": null,
+      "last_error": null
+    },
+    "submit": {
+      "direct_uses": 3,
+      "nested_uses": 0,
+      "successes": 3,
+      "failures": 0,
+      "abandoned": 0,
+      "batch_direct_uses": 0,
+      "batch_nested_uses": 0,
+      "batch_failures": 0,
+      "batches_unused": 1,
+      "last_used_batch": 2,
+      "last_error": null
+    },
+    "textclf": {
+      "direct_uses": 0,
+      "nested_uses": 0,
+      "successes": 0,
+      "failures": 0,
+      "abandoned": 0,
+      "batch_direct_uses": 0,
+      "batch_nested_uses": 0,
+      "batch_failures": 0,
+      "batches_unused": 1,
+      "last_used_batch": null,
+      "last_error": null
+    }
+  },
+  "test_durations": {
+    "test_dataset_io.py": 0.77,
+    "test_envprobe.py": 5.13,
+    "test_llmvote.py": 0.86,
+    "test_submit.py": 0.7,
+    "test_textclf.py": 2.0
+  },
+  "changelog": [
+    {
+      "batch": 1,
+      "ts": 1798443914.9321356,
+      "task_ids": [
+        "a02_MathQuestionAnsweringSVAMPAccuracy",
+        "a01_CoreferenceResolutionSuperGLUEWSCAccuracy"
+      ],
+      "gate_ok": true,
+      "added": [
+        "dataset_io",
+        "envprobe",
+        "llmvote",
+        "submit",
+        "textclf"
+      ],
+      "modified": [],
+      "removed": [],
+      "tests_passed": 5,
+      "tests_run": 5,
+      "test_durations": {
+        "test_dataset_io.py": 0.85,
+        "test_envprobe.py": 5.07,
+        "test_llmvote.py": 1.15,
+        "test_submit.py": 0.88,
+        "test_textclf.py": 2.0
+      },
+      "module_lines": {
+        "dataset_io": 162,
+        "envprobe": 153,
+        "llmvote": 185,
+        "submit": 122,
+        "textclf": 187
+      },
+      "note": ""
+    },
+    {
+      "batch": 2,
+      "ts": 1798445394.1009963,
+      "task_ids": [
+        "a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a03_TextualClassificationSickAccuracy"
+      ],
+      "gate_ok": false,
+      "errors": [
+        "Test test_dataset_io.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_envprobe.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_llmvote.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_submit.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_textclf.py failed (exit 1, 3.94s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_np04wbpq/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_np04wbpq/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+      ],
+      "test_durations": {
+        "test_dataset_io.py": 90.09,
+        "test_envprobe.py": 90.24,
+        "test_llmvote.py": 90.15,
+        "test_submit.py": 90.16,
+        "test_textclf.py": 3.94
+      },
+      "module_lines": {
+        "dataset_io": 162,
+        "envprobe": 153,
+        "guard": 158,
+        "llmvote": 185,
+        "submit": 122,
+        "tabcv": 247,
+        "textclf": 187
+      },
+      "note": ""
+    },
+    {
+      "batch": 2,
+      "ts": 1798446476.907848,
+      "task_ids": [
+        "a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a03_TextualClassificationSickAccuracy",
+        "a06_TimeSeriesForecastingSolarWeeklyMAE",
+        "a05_QuestionAnsweringFinqaAccuracy"
+      ],
+      "gate_ok": false,
+      "errors": [
+        "Test test_textclf.py failed (exit 1, 6.7s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_9l5pekws/tools/tests/test_textclf.py\", line 78, in <module>\n    test_fit_predict_shapes()\n  File \"/tmp/btls_maintain_b0002_9l5pekws/tools/tests/test_textclf.py\", line 57, in test_fit_predict_shapes\n    if not (2 <= len(set(y)) <= 20) or len(y) < 30:\n                     ^^^^^^\nTypeError: unhashable type: 'numpy.ndarray'"
+      ],
+      "test_durations": {
+        "test_bgjob.py": 2.09,
+        "test_dataset_io.py": 3.92,
+        "test_envprobe.py": 3.58,
+        "test_llmvote.py": 0.97,
+        "test_submit.py": 8.53,
+        "test_textclf.py": 6.7
+      },
+      "module_lines": {
+        "bgjob": 125,
+        "dataset_io": 263,
+        "envprobe": 172,
+        "llmvote": 185,
+        "submit": 122,
+        "textclf": 187
+      },
+      "note": ""
+    },
+    {
+      "batch": 2,
+      "ts": 1798447603.1815434,
+      "task_ids": [
+        "a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a03_TextualClassificationSickAccuracy",
+        "a06_TimeSeriesForecastingSolarWeeklyMAE",
+        "a05_QuestionAnsweringFinqaAccuracy",
+        "a07_TextualSimilaritySickSpearmanCorrelation",
+        "a08_GMolecularPropertyPredictionQm9MeanAbsoluteError"
+      ],
+      "gate_ok": false,
+      "errors": [
+        "Test test_submit.py failed (exit 1, 5.39s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_45pm8xk1/tools/tests/test_submit.py\", line 92, in <module>\n    test_write_and_validate_on_real_snapshots()\n  File \"/tmp/btls_maintain_b0002_45pm8xk1/tools/tests/test_submit.py\", line 49, in test_write_and_validate_on_real_snapshots\n    assert y, (snap, \"no usable labels\")\n           ^\nAssertionError: (PosixPath('/home/coder/btls/output/airs_bench/store_airs20/snapshots/a06_TimeSeriesForecastingSolarWeeklyMAE'), 'no usable labels')",
+        "Test test_textclf.py failed (exit 1, 3.09s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_45pm8xk1/tools/tests/test_textclf.py\", line 93, in <module>\n    test_multiclass_and_short_inputs_are_reported_not_crashed()\n  File \"/tmp/btls_maintain_b0002_45pm8xk1/tools/tests/test_textclf.py\", line 86, in test_multiclass_and_short_inputs_are_reported_not_crashed\n    seq = tc.cv_baseline([f\"t{i}\" for i in range(40)], [[1.0, 2.0]] * 40)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/btls_maintain_b0002_45pm8xk1/tools/textclf.py\", line 95, in cv_baseline\n    maj = float(np.bincount(np.unique(y, return_inverse=True)[1]).max() / n)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: object too deep for desired array"
+      ],
+      "test_durations": {
+        "test_dataset_io.py": 1.83,
+        "test_envprobe.py": 7.72,
+        "test_llmvote.py": 1.83,
+        "test_submit.py": 5.39,
+        "test_textclf.py": 3.09
+      },
+      "module_lines": {
+        "dataset_io": 252,
+        "envprobe": 150,
+        "llmvote": 194,
+        "submit": 124,
+        "textclf": 196
+      },
+      "note": ""
+    },
+    {
+      "batch": 2,
+      "ts": 1798449295.5355325,
+      "task_ids": [
+        "a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a03_TextualClassificationSickAccuracy",
+        "a06_TimeSeriesForecastingSolarWeeklyMAE",
+        "a05_QuestionAnsweringFinqaAccuracy",
+        "a07_TextualSimilaritySickSpearmanCorrelation",
+        "a08_GMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a10_TimeSeriesForecastingRideshareMAE",
+        "a09_CoreferenceResolutionWinograndeAccuracy"
+      ],
+      "gate_ok": false,
+      "errors": [
+        "Test test_dataset_io.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_envprobe.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_llmvote.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_submit.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_textclf.py failed (exit 1, 3.01s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_8empnh5h/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_8empnh5h/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+      ],
+      "test_durations": {
+        "test_dataset_io.py": 90.15,
+        "test_envprobe.py": 90.27,
+        "test_llmvote.py": 90.12,
+        "test_submit.py": 90.15,
+        "test_textclf.py": 3.01
+      },
+      "module_lines": {
+        "dataset_io": 162,
+        "envprobe": 153,
+        "llmvote": 185,
+        "submit": 122,
+        "textclf": 187
+      },
+      "note": ""
+    },
+    {
+      "batch": 2,
+      "ts": 1798450655.8732536,
+      "task_ids": [
+        "a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a03_TextualClassificationSickAccuracy",
+        "a06_TimeSeriesForecastingSolarWeeklyMAE",
+        "a05_QuestionAnsweringFinqaAccuracy",
+        "a07_TextualSimilaritySickSpearmanCorrelation",
+        "a08_GMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a10_TimeSeriesForecastingRideshareMAE",
+        "a09_CoreferenceResolutionWinograndeAccuracy",
+        "a11_ReadingComprehensionSquadExactMatch",
+        "a12_R2AbsMolecularPropertyPredictionQm9MeanAbsoluteError"
+      ],
+      "gate_ok": false,
+      "errors": [
+        "Test test_dataset_io.py failed (exit 1, 2.4s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_dataset_io.py\", line 66, in <module>\n    test_load_task_all_snapshots()\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_dataset_io.py\", line 27, in test_load_task_all_snapshots\n    assert cols[\"text_cols\"], (snap, cols)\n           ~~~~^^^^^^^^^^^^^\nAssertionError: (PosixPath('/home/coder/btls/output/airs_bench/store_airs20/snapshots/a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError'), {'label': 'c_v', 'id': 'id', 'text_cols': [], 'n_classes': 19453})",
+        "Test test_envprobe.py failed (exit 1, 4.7s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_envprobe.py\", line 47, in <module>\n    test_probe_reports_data_readiness_for_snapshots()\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_envprobe.py\", line 30, in test_probe_reports_data_readiness_for_snapshots\n    assert det[\"label\"] and det[\"text_cols\"], (snap, det)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (PosixPath('/home/coder/btls/output/airs_bench/store_airs20/snapshots/a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError'), {'label': 'c_v', 'id': 'id', 'text_cols': [], 'n_classes': 490})",
+        "Test test_llmvote.py failed (exit 1, 2.56s):\n3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/coder/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/home/coder/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/llmvote.py\", line 105, in work\n    a = call_fn(item, sample_temp)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_llmvote.py\", line 42, in call\n    return toks[0].lower() if (temperature > 0 and len(toks) % 3) else toks[-1].lower()\n                                                                       ~~~~^^^^\nIndexError: list index out of range",
+        "Test test_submit.py failed (exit 1, 2.73s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_submit.py\", line 76, in <module>\n    test_write_and_validate_on_real_snapshots()\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_submit.py\", line 42, in test_write_and_validate_on_real_snapshots\n    assert rep[\"rows\"] == n and rep[\"ok\"], (snap, rep[\"issues\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (PosixPath('/home/coder/btls/output/airs_bench/store_airs20/snapshots/a05_QuestionAnsweringFinqaAccuracy'), [\"15 NaN/empty values in 'answer'\"])",
+        "Test test_textclf.py failed (exit 1, 3.04s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+      ],
+      "test_durations": {
+        "test_dataset_io.py": 2.4,
+        "test_envprobe.py": 4.7,
+        "test_llmvote.py": 2.56,
+        "test_submit.py": 2.73,
+        "test_textclf.py": 3.04
+      },
+      "module_lines": {
+        "dataset_io": 262,
+        "envprobe": 155,
+        "llmvote": 185,
+        "submit": 127,
+        "textclf": 187
+      },
+      "note": ""
+    },
+    {
+      "batch": 2,
+      "ts": 1798452512.8858194,
+      "task_ids": [
+        "a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a03_TextualClassificationSickAccuracy",
+        "a06_TimeSeriesForecastingSolarWeeklyMAE",
+        "a05_QuestionAnsweringFinqaAccuracy",
+        "a07_TextualSimilaritySickSpearmanCorrelation",
+        "a08_GMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a10_TimeSeriesForecastingRideshareMAE",
+        "a09_CoreferenceResolutionWinograndeAccuracy",
+        "a11_ReadingComprehensionSquadExactMatch",
+        "a12_R2AbsMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a14_GraphRegressionZincMae",
+        "a13_CodeRetrievalCodeXGlueMRR"
+      ],
+      "gate_ok": false,
+      "errors": [
+        "Test test_dataset_io.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_envprobe.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_llmvote.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_submit.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_textclf.py failed (exit 1, 2.89s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_jmxbu5g7/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_jmxbu5g7/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+      ],
+      "test_durations": {
+        "test_dataset_io.py": 90.16,
+        "test_envprobe.py": 90.22,
+        "test_llmvote.py": 90.16,
+        "test_submit.py": 90.16,
+        "test_textclf.py": 2.89
+      },
+      "module_lines": {
+        "dataset_io": 162,
+        "envprobe": 153,
+        "llmvote": 185,
+        "submit": 122,
+        "textclf": 187
+      },
+      "note": ""
+    },
+    {
+      "batch": 2,
+      "ts": 1798454310.323645,
+      "task_ids": [
+        "a06_TimeSeriesForecastingSolarWeeklyMAE",
+        "a05_QuestionAnsweringFinqaAccuracy",
+        "a07_TextualSimilaritySickSpearmanCorrelation",
+        "a08_GMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a10_TimeSeriesForecastingRideshareMAE",
+        "a09_CoreferenceResolutionWinograndeAccuracy",
+        "a11_ReadingComprehensionSquadExactMatch",
+        "a12_R2AbsMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a14_GraphRegressionZincMae",
+        "a13_CodeRetrievalCodeXGlueMRR",
+        "a15_QuestionAnsweringDuoRCAccuracy",
+        "a16_U0MolecularPropertyPredictionQm9MeanAbsoluteError"
+      ],
+      "gate_ok": false,
+      "errors": [
+        "Test test_dataset_io.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_envprobe.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_llmvote.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_submit.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_textclf.py failed (exit 1, 2.85s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_01am8ppl/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_01am8ppl/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+      ],
+      "test_durations": {
+        "test_dataset_io.py": 90.11,
+        "test_envprobe.py": 90.22,
+        "test_llmvote.py": 90.16,
+        "test_submit.py": 90.14,
+        "test_textclf.py": 2.85
+      },
+      "module_lines": {
+        "dataset_io": 162,
+        "envprobe": 153,
+        "llmvote": 185,
+        "submit": 122,
+        "textclf": 187
+      },
+      "note": ""
+    },
+    {
+      "batch": 2,
+      "ts": 1798455632.316434,
+      "task_ids": [
+        "a07_TextualSimilaritySickSpearmanCorrelation",
+        "a08_GMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a10_TimeSeriesForecastingRideshareMAE",
+        "a09_CoreferenceResolutionWinograndeAccuracy",
+        "a11_ReadingComprehensionSquadExactMatch",
+        "a12_R2AbsMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a14_GraphRegressionZincMae",
+        "a13_CodeRetrievalCodeXGlueMRR",
+        "a15_QuestionAnsweringDuoRCAccuracy",
+        "a16_U0MolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a17_QuestionAnsweringEli5RougeL",
+        "a18_TimeSeriesForecastingKaggleWebTrafficMASE"
+      ],
+      "gate_ok": false,
+      "errors": [
+        "Test test_envprobe.py failed (exit 1, 5.03s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_envprobe.py\", line 43, in <module>\n    test_safe_env_and_check_dataset_are_concrete()\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_envprobe.py\", line 38, in test_safe_env_and_check_dataset_are_concrete\n    assert cd[\"sampled_rows\"] == len(s[\"train\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+        "Test test_llmvote.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+        "Test test_submit.py failed (exit 1, 0.98s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_submit.py\", line 73, in <module>\n    test_write_and_validate_on_real_snapshots()\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_submit.py\", line 39, in test_write_and_validate_on_real_snapshots\n    if len(y) > 1 and y[0] != y[1]:  # catches row-count + constant-column bugs\n                      ^^^^^^^^^^^^\nValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+        "Test test_textclf.py failed (exit 1, 3.09s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+      ],
+      "test_durations": {
+        "test_dataset_io.py": 1.32,
+        "test_envprobe.py": 5.03,
+        "test_llmvote.py": 90.1,
+        "test_submit.py": 0.98,
+        "test_textclf.py": 3.09
+      },
+      "module_lines": {
+        "dataset_io": 267,
+        "envprobe": 154,
+        "llmvote": 185,
+        "submit": 124,
+        "textclf": 187
+      },
+      "note": ""
+    },
+    {
+      "batch": 2,
+      "ts": 1798457160.987574,
+      "task_ids": [
+        "a10_TimeSeriesForecastingRideshareMAE",
+        "a09_CoreferenceResolutionWinograndeAccuracy",
+        "a11_ReadingComprehensionSquadExactMatch",
+        "a12_R2AbsMolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a14_GraphRegressionZincMae",
+        "a13_CodeRetrievalCodeXGlueMRR",
+        "a15_QuestionAnsweringDuoRCAccuracy",
+        "a16_U0MolecularPropertyPredictionQm9MeanAbsoluteError",
+        "a17_QuestionAnsweringEli5RougeL",
+        "a18_TimeSeriesForecastingKaggleWebTrafficMASE",
+        "a20_SentimentAnalysisYelpReviewFullAccuracy",
+        "a19_CodeGenerationAPPSPassAt5"
+      ],
+      "gate_ok": true,
+      "added": [],
+      "modified": [
+        "dataset_io",
+        "envprobe",
+        "submit"
+      ],
+      "removed": [],
+      "tests_passed": 5,
+      "tests_run": 5,
+      "test_durations": {
+        "test_dataset_io.py": 0.77,
+        "test_envprobe.py": 5.13,
+        "test_llmvote.py": 0.86,
+        "test_submit.py": 0.7,
+        "test_textclf.py": 2.0
+      },
+      "module_lines": {
+        "dataset_io": 398,
+        "envprobe": 162,
+        "llmvote": 185,
+        "submit": 137,
+        "textclf": 187
+      },
+      "note": ""
+    }
+  ]
+}

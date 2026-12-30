@@ -1,0 +1,1700 @@
+{
+  "store_dir": "/home/coder/btls/output/airs_bench/store_airs20",
+  "batches_executed": 10,
+  "tasks_executed": 20,
+  "tasks_skipped": 0,
+  "passed": 14,
+  "pass_rate": 0.7,
+  "mean_score": 0.4668,
+  "mean_turns": 21.65,
+  "solver_cost_usd": 2.554861,
+  "librarian_cost_usd": 0.871725,
+  "active_tools": 5,
+  "eval_curve": [],
+  "maintenance_results": [
+    {
+      "committed": true,
+      "batch_num": 1,
+      "librarian_status": "max_turns",
+      "librarian_turns": 49,
+      "librarian_cost_usd": 0.165519,
+      "gate": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "added": [
+          "dataset_io",
+          "envprobe",
+          "llmvote",
+          "submit",
+          "textclf"
+        ],
+        "modified": [],
+        "removed": [],
+        "tests_run": 5,
+        "tests_passed": 5,
+        "test_durations": {
+          "test_dataset_io.py": 0.85,
+          "test_envprobe.py": 5.07,
+          "test_llmvote.py": 1.15,
+          "test_submit.py": 0.88,
+          "test_textclf.py": 2.0
+        },
+        "module_lines": {
+          "dataset_io": 162,
+          "envprobe": 153,
+          "llmvote": 185,
+          "submit": 122,
+          "textclf": 187
+        },
+        "analysis": {
+          "modules": {
+            "dataset_io": {
+              "name": "dataset_io",
+              "path": "/tmp/btls_maintain_b0001_62x0c670/tools/dataset_io.py",
+              "sha256": "37f2c2d3f2447922",
+              "lines": 162,
+              "functions": [
+                "find_data_dir",
+                "load_split",
+                "load_task",
+                "detect_columns",
+                "as_text",
+                "subset"
+              ],
+              "imports": [],
+              "used_by": [
+                "envprobe",
+                "submit"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Uniform, CWD-robust loading of task data (`data/train`, `data/test`, ...).\n\nHandles HuggingFace `save_to_disk` dirs, CSV, parquet and JSON/JSONL, and\nauto-detects text / label / id columns so downstre",
+              "syntax_error": null
+            },
+            "envprobe": {
+              "name": "envprobe",
+              "path": "/tmp/btls_maintain_b0001_62x0c670/tools/envprobe.py",
+              "sha256": "e05fd72c6653d79a",
+              "lines": 153,
+              "functions": [
+                "safe_env",
+                "cached_hf_models",
+                "probe",
+                "check_dataset",
+                "report"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "One-shot environment + data readiness probe for ML tasks on this cluster.\n\nReports working library versions, GPU availability, which HF models are actually\ncached offline, and which Trainer/from_pretr",
+              "syntax_error": null
+            },
+            "llmvote": {
+              "name": "llmvote",
+              "path": "/tmp/btls_maintain_b0001_62x0c670/tools/llmvote.py",
+              "sha256": "795f85318ceb1978",
+              "lines": 185,
+              "functions": [
+                "llm_call_fn",
+                "vote_predict",
+                "flat_answers",
+                "evaluate",
+                "refine"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": true,
+              "uses_agent": false,
+              "llm_depth": 1,
+              "composition_depth": 0,
+              "docstring": "Resumable parallel self-consistency (majority-vote) LLM prediction.\n\nOne call replaces the usual 3-5 throwaway scripts (probe / full run / rerun\nmissing / refine): it parallelises calls, votes, persis",
+              "syntax_error": null
+            },
+            "submit": {
+              "name": "submit",
+              "path": "/tmp/btls_maintain_b0001_62x0c670/tools/submit.py",
+              "sha256": "9c4b89ce4ddfa048",
+              "lines": 122,
+              "functions": [
+                "guess_header",
+                "submission_path",
+                "write_submission",
+                "validate_submission"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "Write and validate `submission.csv` with the right header, row count and domain.\n\nConventions enforced: output sits next to `data/` (never a CWD-relative guess),\none column whose header matches the ta",
+              "syntax_error": null
+            },
+            "textclf": {
+              "name": "textclf",
+              "path": "/tmp/btls_maintain_b0001_62x0c670/tools/textclf.py",
+              "sha256": "16a6fa89e293124a",
+              "lines": 187,
+              "functions": [
+                "cv_baseline",
+                "format_report",
+                "fit_predict"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Fast TF-IDF/linear cross-validated baseline for *tabular-with-text* classification.\n\nAnswers two questions in seconds: (a) is there any signal in the raw text at all,\n(b) is the signal raw or inverted",
+              "syntax_error": null
+            }
+          },
+          "broken_imports": [],
+          "syntax_errors": [],
+          "llm_nesting_violations": [],
+          "depth_violations": [],
+          "cycles": []
+        }
+      },
+      "note": "",
+      "repair_attempted": true
+    },
+    {
+      "committed": false,
+      "batch_num": 2,
+      "librarian_status": "time_exceeded",
+      "librarian_turns": 29,
+      "librarian_cost_usd": 0.101003,
+      "gate": {
+        "ok": false,
+        "errors": [
+          "Test test_dataset_io.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_envprobe.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_llmvote.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_submit.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_textclf.py failed (exit 1, 3.94s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_np04wbpq/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_np04wbpq/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+        ],
+        "warnings": [],
+        "added": [
+          "guard",
+          "tabcv"
+        ],
+        "modified": [],
+        "removed": [],
+        "tests_run": 5,
+        "tests_passed": 0,
+        "test_durations": {
+          "test_dataset_io.py": 90.09,
+          "test_envprobe.py": 90.24,
+          "test_llmvote.py": 90.15,
+          "test_submit.py": 90.16,
+          "test_textclf.py": 3.94
+        },
+        "module_lines": {
+          "dataset_io": 162,
+          "envprobe": 153,
+          "guard": 158,
+          "llmvote": 185,
+          "submit": 122,
+          "tabcv": 247,
+          "textclf": 187
+        },
+        "analysis": {
+          "modules": {
+            "dataset_io": {
+              "name": "dataset_io",
+              "path": "/tmp/btls_maintain_b0002_np04wbpq/tools/dataset_io.py",
+              "sha256": "37f2c2d3f2447922",
+              "lines": 162,
+              "functions": [
+                "find_data_dir",
+                "load_split",
+                "load_task",
+                "detect_columns",
+                "as_text",
+                "subset"
+              ],
+              "imports": [],
+              "used_by": [
+                "envprobe",
+                "guard",
+                "submit"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Uniform, CWD-robust loading of task data (`data/train`, `data/test`, ...).\n\nHandles HuggingFace `save_to_disk` dirs, CSV, parquet and JSON/JSONL, and\nauto-detects text / label / id columns so downstre",
+              "syntax_error": null
+            },
+            "envprobe": {
+              "name": "envprobe",
+              "path": "/tmp/btls_maintain_b0002_np04wbpq/tools/envprobe.py",
+              "sha256": "e05fd72c6653d79a",
+              "lines": 153,
+              "functions": [
+                "safe_env",
+                "cached_hf_models",
+                "probe",
+                "check_dataset",
+                "report"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "One-shot environment + data readiness probe for ML tasks on this cluster.\n\nReports working library versions, GPU availability, which HF models are actually\ncached offline, and which Trainer/from_pretr",
+              "syntax_error": null
+            },
+            "guard": {
+              "name": "guard",
+              "path": "/tmp/btls_maintain_b0002_np04wbpq/tools/guard.py",
+              "sha256": "2ae41cb484510bb2",
+              "lines": 158,
+              "functions": [
+                "status",
+                "ensure_submission",
+                "bootstrap",
+                "report"
+              ],
+              "imports": [
+                "dataset_io",
+                "submit",
+                "tabcv",
+                "textclf"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 2,
+              "docstring": "Submit-first safety net: a valid `submission.csv` must exist *from turn 1*.\n\nReal failure mode this prevents: an agent trains strong models (0.88 OOF accuracy)\nbut the run times out before writing any",
+              "syntax_error": null
+            },
+            "llmvote": {
+              "name": "llmvote",
+              "path": "/tmp/btls_maintain_b0002_np04wbpq/tools/llmvote.py",
+              "sha256": "795f85318ceb1978",
+              "lines": 185,
+              "functions": [
+                "llm_call_fn",
+                "vote_predict",
+                "flat_answers",
+                "evaluate",
+                "refine"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": true,
+              "uses_agent": false,
+              "llm_depth": 1,
+              "composition_depth": 0,
+              "docstring": "Resumable parallel self-consistency (majority-vote) LLM prediction.\n\nOne call replaces the usual 3-5 throwaway scripts (probe / full run / rerun\nmissing / refine): it parallelises calls, votes, persis",
+              "syntax_error": null
+            },
+            "submit": {
+              "name": "submit",
+              "path": "/tmp/btls_maintain_b0002_np04wbpq/tools/submit.py",
+              "sha256": "9c4b89ce4ddfa048",
+              "lines": 122,
+              "functions": [
+                "guess_header",
+                "submission_path",
+                "write_submission",
+                "validate_submission"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [
+                "guard"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "Write and validate `submission.csv` with the right header, row count and domain.\n\nConventions enforced: output sits next to `data/` (never a CWD-relative guess),\none column whose header matches the ta",
+              "syntax_error": null
+            },
+            "tabcv": {
+              "name": "tabcv",
+              "path": "/tmp/btls_maintain_b0002_np04wbpq/tools/tabcv.py",
+              "sha256": "74f4de1fc0c10970",
+              "lines": 247,
+              "functions": [
+                "numeric_frame",
+                "infer_task",
+                "cv_baseline",
+                "fit_predict",
+                "format_report"
+              ],
+              "imports": [],
+              "used_by": [
+                "guard"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Seconds-fast cross-validated baseline for *numeric/tabular* tasks.\n\nWorks for regression (MAE/RMSE, e.g. molecular-property tasks) and classification\n(accuracy), using LightGBM when available (sklearn",
+              "syntax_error": null
+            },
+            "textclf": {
+              "name": "textclf",
+              "path": "/tmp/btls_maintain_b0002_np04wbpq/tools/textclf.py",
+              "sha256": "16a6fa89e293124a",
+              "lines": 187,
+              "functions": [
+                "cv_baseline",
+                "format_report",
+                "fit_predict"
+              ],
+              "imports": [],
+              "used_by": [
+                "guard"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Fast TF-IDF/linear cross-validated baseline for *tabular-with-text* classification.\n\nAnswers two questions in seconds: (a) is there any signal in the raw text at all,\n(b) is the signal raw or inverted",
+              "syntax_error": null
+            }
+          },
+          "broken_imports": [],
+          "syntax_errors": [],
+          "llm_nesting_violations": [],
+          "depth_violations": [],
+          "cycles": []
+        }
+      },
+      "note": "",
+      "repair_attempted": true
+    },
+    {
+      "committed": false,
+      "batch_num": 2,
+      "librarian_status": "max_turns",
+      "librarian_turns": 35,
+      "librarian_cost_usd": 0.112043,
+      "gate": {
+        "ok": false,
+        "errors": [
+          "Test test_textclf.py failed (exit 1, 6.7s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_9l5pekws/tools/tests/test_textclf.py\", line 78, in <module>\n    test_fit_predict_shapes()\n  File \"/tmp/btls_maintain_b0002_9l5pekws/tools/tests/test_textclf.py\", line 57, in test_fit_predict_shapes\n    if not (2 <= len(set(y)) <= 20) or len(y) < 30:\n                     ^^^^^^\nTypeError: unhashable type: 'numpy.ndarray'"
+        ],
+        "warnings": [],
+        "added": [
+          "bgjob"
+        ],
+        "modified": [
+          "dataset_io",
+          "envprobe"
+        ],
+        "removed": [],
+        "tests_run": 6,
+        "tests_passed": 5,
+        "test_durations": {
+          "test_bgjob.py": 2.09,
+          "test_dataset_io.py": 3.92,
+          "test_envprobe.py": 3.58,
+          "test_llmvote.py": 0.97,
+          "test_submit.py": 8.53,
+          "test_textclf.py": 6.7
+        },
+        "module_lines": {
+          "bgjob": 125,
+          "dataset_io": 263,
+          "envprobe": 172,
+          "llmvote": 185,
+          "submit": 122,
+          "textclf": 187
+        },
+        "analysis": {
+          "modules": {
+            "bgjob": {
+              "name": "bgjob",
+              "path": "/tmp/btls_maintain_b0002_9l5pekws/tools/bgjob.py",
+              "sha256": "5b436d29a048ff5f",
+              "lines": 125,
+              "functions": [
+                "launch",
+                "tail",
+                "status",
+                "wait",
+                "stop"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Detached long-running jobs with *bounded* polling (never blocks a shell call).\n\nMulti-minute training runs killed by a tool-call timeout (`rc=124`) are the most\nexpensive failure on this cluster: the ",
+              "syntax_error": null
+            },
+            "dataset_io": {
+              "name": "dataset_io",
+              "path": "/tmp/btls_maintain_b0002_9l5pekws/tools/dataset_io.py",
+              "sha256": "9df3d05165ed5284",
+              "lines": 263,
+              "functions": [
+                "find_data_dir",
+                "load_split",
+                "load_task",
+                "column_kind",
+                "detect_columns",
+                "as_text",
+                "peek",
+                "subset"
+              ],
+              "imports": [],
+              "used_by": [
+                "envprobe",
+                "submit"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Uniform, CWD-robust loading of task data (`data/train`, `data/test`, ...).\n\nHandles HuggingFace `save_to_disk` dirs, CSV, parquet and JSON/JSONL, and\nauto-detects text / label / id columns so downstre",
+              "syntax_error": null
+            },
+            "envprobe": {
+              "name": "envprobe",
+              "path": "/tmp/btls_maintain_b0002_9l5pekws/tools/envprobe.py",
+              "sha256": "1c7f3eee6d28ab25",
+              "lines": 172,
+              "functions": [
+                "safe_env",
+                "cached_hf_models",
+                "probe",
+                "check_dataset",
+                "report"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "One-shot environment + data readiness probe for ML tasks on this cluster.\n\nReports library versions (via metadata -- no heavy imports), GPU availability,\nwhich HF models are actually cached offline, w",
+              "syntax_error": null
+            },
+            "llmvote": {
+              "name": "llmvote",
+              "path": "/tmp/btls_maintain_b0002_9l5pekws/tools/llmvote.py",
+              "sha256": "795f85318ceb1978",
+              "lines": 185,
+              "functions": [
+                "llm_call_fn",
+                "vote_predict",
+                "flat_answers",
+                "evaluate",
+                "refine"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": true,
+              "uses_agent": false,
+              "llm_depth": 1,
+              "composition_depth": 0,
+              "docstring": "Resumable parallel self-consistency (majority-vote) LLM prediction.\n\nOne call replaces the usual 3-5 throwaway scripts (probe / full run / rerun\nmissing / refine): it parallelises calls, votes, persis",
+              "syntax_error": null
+            },
+            "submit": {
+              "name": "submit",
+              "path": "/tmp/btls_maintain_b0002_9l5pekws/tools/submit.py",
+              "sha256": "9c4b89ce4ddfa048",
+              "lines": 122,
+              "functions": [
+                "guess_header",
+                "submission_path",
+                "write_submission",
+                "validate_submission"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "Write and validate `submission.csv` with the right header, row count and domain.\n\nConventions enforced: output sits next to `data/` (never a CWD-relative guess),\none column whose header matches the ta",
+              "syntax_error": null
+            },
+            "textclf": {
+              "name": "textclf",
+              "path": "/tmp/btls_maintain_b0002_9l5pekws/tools/textclf.py",
+              "sha256": "16a6fa89e293124a",
+              "lines": 187,
+              "functions": [
+                "cv_baseline",
+                "format_report",
+                "fit_predict"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Fast TF-IDF/linear cross-validated baseline for *tabular-with-text* classification.\n\nAnswers two questions in seconds: (a) is there any signal in the raw text at all,\n(b) is the signal raw or inverted",
+              "syntax_error": null
+            }
+          },
+          "broken_imports": [],
+          "syntax_errors": [],
+          "llm_nesting_violations": [],
+          "depth_violations": [],
+          "cycles": []
+        }
+      },
+      "note": "",
+      "repair_attempted": true
+    },
+    {
+      "committed": false,
+      "batch_num": 2,
+      "librarian_status": "max_turns",
+      "librarian_turns": 37,
+      "librarian_cost_usd": 0.127745,
+      "gate": {
+        "ok": false,
+        "errors": [
+          "Test test_submit.py failed (exit 1, 5.39s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_45pm8xk1/tools/tests/test_submit.py\", line 92, in <module>\n    test_write_and_validate_on_real_snapshots()\n  File \"/tmp/btls_maintain_b0002_45pm8xk1/tools/tests/test_submit.py\", line 49, in test_write_and_validate_on_real_snapshots\n    assert y, (snap, \"no usable labels\")\n           ^\nAssertionError: (PosixPath('/home/coder/btls/output/airs_bench/store_airs20/snapshots/a06_TimeSeriesForecastingSolarWeeklyMAE'), 'no usable labels')",
+          "Test test_textclf.py failed (exit 1, 3.09s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_45pm8xk1/tools/tests/test_textclf.py\", line 93, in <module>\n    test_multiclass_and_short_inputs_are_reported_not_crashed()\n  File \"/tmp/btls_maintain_b0002_45pm8xk1/tools/tests/test_textclf.py\", line 86, in test_multiclass_and_short_inputs_are_reported_not_crashed\n    seq = tc.cv_baseline([f\"t{i}\" for i in range(40)], [[1.0, 2.0]] * 40)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/btls_maintain_b0002_45pm8xk1/tools/textclf.py\", line 95, in cv_baseline\n    maj = float(np.bincount(np.unique(y, return_inverse=True)[1]).max() / n)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: object too deep for desired array"
+        ],
+        "warnings": [],
+        "added": [],
+        "modified": [
+          "dataset_io",
+          "envprobe",
+          "llmvote",
+          "submit",
+          "textclf"
+        ],
+        "removed": [],
+        "tests_run": 5,
+        "tests_passed": 3,
+        "test_durations": {
+          "test_dataset_io.py": 1.83,
+          "test_envprobe.py": 7.72,
+          "test_llmvote.py": 1.83,
+          "test_submit.py": 5.39,
+          "test_textclf.py": 3.09
+        },
+        "module_lines": {
+          "dataset_io": 252,
+          "envprobe": 150,
+          "llmvote": 194,
+          "submit": 124,
+          "textclf": 196
+        },
+        "analysis": {
+          "modules": {
+            "dataset_io": {
+              "name": "dataset_io",
+              "path": "/tmp/btls_maintain_b0002_45pm8xk1/tools/dataset_io.py",
+              "sha256": "6fa55201f133d25b",
+              "lines": 252,
+              "functions": [
+                "find_data_dir",
+                "load_split",
+                "load_task",
+                "numeric_cols",
+                "detect_columns",
+                "as_text",
+                "subset"
+              ],
+              "imports": [],
+              "used_by": [
+                "envprobe",
+                "submit"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Uniform, CWD-robust loading of task data (`data/train`, `data/test`, ...).\n\nHandles HuggingFace `save_to_disk` dirs, CSV, parquet and JSON/JSONL, and\nauto-detects text / label / id columns so downstre",
+              "syntax_error": null
+            },
+            "envprobe": {
+              "name": "envprobe",
+              "path": "/tmp/btls_maintain_b0002_45pm8xk1/tools/envprobe.py",
+              "sha256": "5036e9c3c21f3fcc",
+              "lines": 150,
+              "functions": [
+                "safe_env",
+                "cached_hf_models",
+                "probe",
+                "check_dataset",
+                "report"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "One-shot environment + data readiness probe for ML tasks on this cluster.\n\nReports working library versions, GPU availability, which HF models are actually\ncached offline, and which Trainer/from_pretr",
+              "syntax_error": null
+            },
+            "llmvote": {
+              "name": "llmvote",
+              "path": "/tmp/btls_maintain_b0002_45pm8xk1/tools/llmvote.py",
+              "sha256": "a8fe52b3f20a334b",
+              "lines": 194,
+              "functions": [
+                "llm_call_fn",
+                "vote_predict",
+                "flat_answers",
+                "evaluate",
+                "refine"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": true,
+              "uses_agent": false,
+              "llm_depth": 1,
+              "composition_depth": 0,
+              "docstring": "Resumable parallel self-consistency (majority-vote) LLM prediction.\n\nOne call replaces the usual 3-5 throwaway scripts (probe / full run / rerun\nmissing / refine): it parallelises calls, votes, persis",
+              "syntax_error": null
+            },
+            "submit": {
+              "name": "submit",
+              "path": "/tmp/btls_maintain_b0002_45pm8xk1/tools/submit.py",
+              "sha256": "405865f4710a7ffb",
+              "lines": 124,
+              "functions": [
+                "guess_header",
+                "submission_path",
+                "write_submission",
+                "validate_submission"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "Write and validate `submission.csv` with the right header, row count and domain.\n\nConventions enforced: output sits next to `data/` (never a CWD-relative guess),\none column whose header matches the ta",
+              "syntax_error": null
+            },
+            "textclf": {
+              "name": "textclf",
+              "path": "/tmp/btls_maintain_b0002_45pm8xk1/tools/textclf.py",
+              "sha256": "bf01a22bdce78878",
+              "lines": 196,
+              "functions": [
+                "cv_baseline",
+                "format_report",
+                "fit_predict"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Fast TF-IDF/linear cross-validated baseline for *tabular-with-text* classification.\n\nAnswers two questions in seconds: (a) is there any signal in the raw text at all,\n(b) is the signal raw or inverted",
+              "syntax_error": null
+            }
+          },
+          "broken_imports": [],
+          "syntax_errors": [],
+          "llm_nesting_violations": [],
+          "depth_violations": [],
+          "cycles": []
+        }
+      },
+      "note": "",
+      "repair_attempted": true
+    },
+    {
+      "committed": false,
+      "batch_num": 2,
+      "librarian_status": "time_exceeded",
+      "librarian_turns": 12,
+      "librarian_cost_usd": 0.017264,
+      "gate": {
+        "ok": false,
+        "errors": [
+          "Test test_dataset_io.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_envprobe.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_llmvote.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_submit.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_textclf.py failed (exit 1, 3.01s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_8empnh5h/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_8empnh5h/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+        ],
+        "warnings": [],
+        "added": [],
+        "modified": [],
+        "removed": [],
+        "tests_run": 5,
+        "tests_passed": 0,
+        "test_durations": {
+          "test_dataset_io.py": 90.15,
+          "test_envprobe.py": 90.27,
+          "test_llmvote.py": 90.12,
+          "test_submit.py": 90.15,
+          "test_textclf.py": 3.01
+        },
+        "module_lines": {
+          "dataset_io": 162,
+          "envprobe": 153,
+          "llmvote": 185,
+          "submit": 122,
+          "textclf": 187
+        },
+        "analysis": {
+          "modules": {
+            "dataset_io": {
+              "name": "dataset_io",
+              "path": "/tmp/btls_maintain_b0002_8empnh5h/tools/dataset_io.py",
+              "sha256": "37f2c2d3f2447922",
+              "lines": 162,
+              "functions": [
+                "find_data_dir",
+                "load_split",
+                "load_task",
+                "detect_columns",
+                "as_text",
+                "subset"
+              ],
+              "imports": [],
+              "used_by": [
+                "envprobe",
+                "submit"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Uniform, CWD-robust loading of task data (`data/train`, `data/test`, ...).\n\nHandles HuggingFace `save_to_disk` dirs, CSV, parquet and JSON/JSONL, and\nauto-detects text / label / id columns so downstre",
+              "syntax_error": null
+            },
+            "envprobe": {
+              "name": "envprobe",
+              "path": "/tmp/btls_maintain_b0002_8empnh5h/tools/envprobe.py",
+              "sha256": "e05fd72c6653d79a",
+              "lines": 153,
+              "functions": [
+                "safe_env",
+                "cached_hf_models",
+                "probe",
+                "check_dataset",
+                "report"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "One-shot environment + data readiness probe for ML tasks on this cluster.\n\nReports working library versions, GPU availability, which HF models are actually\ncached offline, and which Trainer/from_pretr",
+              "syntax_error": null
+            },
+            "llmvote": {
+              "name": "llmvote",
+              "path": "/tmp/btls_maintain_b0002_8empnh5h/tools/llmvote.py",
+              "sha256": "795f85318ceb1978",
+              "lines": 185,
+              "functions": [
+                "llm_call_fn",
+                "vote_predict",
+                "flat_answers",
+                "evaluate",
+                "refine"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": true,
+              "uses_agent": false,
+              "llm_depth": 1,
+              "composition_depth": 0,
+              "docstring": "Resumable parallel self-consistency (majority-vote) LLM prediction.\n\nOne call replaces the usual 3-5 throwaway scripts (probe / full run / rerun\nmissing / refine): it parallelises calls, votes, persis",
+              "syntax_error": null
+            },
+            "submit": {
+              "name": "submit",
+              "path": "/tmp/btls_maintain_b0002_8empnh5h/tools/submit.py",
+              "sha256": "9c4b89ce4ddfa048",
+              "lines": 122,
+              "functions": [
+                "guess_header",
+                "submission_path",
+                "write_submission",
+                "validate_submission"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "Write and validate `submission.csv` with the right header, row count and domain.\n\nConventions enforced: output sits next to `data/` (never a CWD-relative guess),\none column whose header matches the ta",
+              "syntax_error": null
+            },
+            "textclf": {
+              "name": "textclf",
+              "path": "/tmp/btls_maintain_b0002_8empnh5h/tools/textclf.py",
+              "sha256": "16a6fa89e293124a",
+              "lines": 187,
+              "functions": [
+                "cv_baseline",
+                "format_report",
+                "fit_predict"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Fast TF-IDF/linear cross-validated baseline for *tabular-with-text* classification.\n\nAnswers two questions in seconds: (a) is there any signal in the raw text at all,\n(b) is the signal raw or inverted",
+              "syntax_error": null
+            }
+          },
+          "broken_imports": [],
+          "syntax_errors": [],
+          "llm_nesting_violations": [],
+          "depth_violations": [],
+          "cycles": []
+        }
+      },
+      "note": "",
+      "repair_attempted": true
+    },
+    {
+      "committed": false,
+      "batch_num": 2,
+      "librarian_status": "max_turns",
+      "librarian_turns": 25,
+      "librarian_cost_usd": 0.05721,
+      "gate": {
+        "ok": false,
+        "errors": [
+          "Test test_dataset_io.py failed (exit 1, 2.4s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_dataset_io.py\", line 66, in <module>\n    test_load_task_all_snapshots()\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_dataset_io.py\", line 27, in test_load_task_all_snapshots\n    assert cols[\"text_cols\"], (snap, cols)\n           ~~~~^^^^^^^^^^^^^\nAssertionError: (PosixPath('/home/coder/btls/output/airs_bench/store_airs20/snapshots/a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError'), {'label': 'c_v', 'id': 'id', 'text_cols': [], 'n_classes': 19453})",
+          "Test test_envprobe.py failed (exit 1, 4.7s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_envprobe.py\", line 47, in <module>\n    test_probe_reports_data_readiness_for_snapshots()\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_envprobe.py\", line 30, in test_probe_reports_data_readiness_for_snapshots\n    assert det[\"label\"] and det[\"text_cols\"], (snap, det)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (PosixPath('/home/coder/btls/output/airs_bench/store_airs20/snapshots/a04_CvMolecularPropertyPredictionQm9MeanAbsoluteError'), {'label': 'c_v', 'id': 'id', 'text_cols': [], 'n_classes': 490})",
+          "Test test_llmvote.py failed (exit 1, 2.56s):\n3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/coder/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/home/coder/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/llmvote.py\", line 105, in work\n    a = call_fn(item, sample_temp)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_llmvote.py\", line 42, in call\n    return toks[0].lower() if (temperature > 0 and len(toks) % 3) else toks[-1].lower()\n                                                                       ~~~~^^^^\nIndexError: list index out of range",
+          "Test test_submit.py failed (exit 1, 2.73s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_submit.py\", line 76, in <module>\n    test_write_and_validate_on_real_snapshots()\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_submit.py\", line 42, in test_write_and_validate_on_real_snapshots\n    assert rep[\"rows\"] == n and rep[\"ok\"], (snap, rep[\"issues\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (PosixPath('/home/coder/btls/output/airs_bench/store_airs20/snapshots/a05_QuestionAnsweringFinqaAccuracy'), [\"15 NaN/empty values in 'answer'\"])",
+          "Test test_textclf.py failed (exit 1, 3.04s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_g87_tok_/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+        ],
+        "warnings": [],
+        "added": [],
+        "modified": [
+          "dataset_io",
+          "envprobe",
+          "submit"
+        ],
+        "removed": [],
+        "tests_run": 5,
+        "tests_passed": 0,
+        "test_durations": {
+          "test_dataset_io.py": 2.4,
+          "test_envprobe.py": 4.7,
+          "test_llmvote.py": 2.56,
+          "test_submit.py": 2.73,
+          "test_textclf.py": 3.04
+        },
+        "module_lines": {
+          "dataset_io": 262,
+          "envprobe": 155,
+          "llmvote": 185,
+          "submit": 127,
+          "textclf": 187
+        },
+        "analysis": {
+          "modules": {
+            "dataset_io": {
+              "name": "dataset_io",
+              "path": "/tmp/btls_maintain_b0002_g87_tok_/tools/dataset_io.py",
+              "sha256": "cc3f63cadb06e68b",
+              "lines": 262,
+              "functions": [
+                "find_data_dir",
+                "split_len",
+                "load_split",
+                "load_task",
+                "detect_columns",
+                "as_text",
+                "subset"
+              ],
+              "imports": [],
+              "used_by": [
+                "envprobe",
+                "submit"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Uniform, CWD-robust loading of task data (`data/train`, `data/test`, ...).\n\nHandles HuggingFace `save_to_disk` dirs, CSV, parquet and JSON/JSONL, and\nauto-detects text / label / id columns so downstre",
+              "syntax_error": null
+            },
+            "envprobe": {
+              "name": "envprobe",
+              "path": "/tmp/btls_maintain_b0002_g87_tok_/tools/envprobe.py",
+              "sha256": "faeb93c9f60b336b",
+              "lines": 155,
+              "functions": [
+                "safe_env",
+                "cached_hf_models",
+                "probe",
+                "check_dataset",
+                "report"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "One-shot environment + data readiness probe for ML tasks on this cluster.\n\nReports working library versions, GPU availability, which HF models are actually\ncached offline, and which Trainer/from_pretr",
+              "syntax_error": null
+            },
+            "llmvote": {
+              "name": "llmvote",
+              "path": "/tmp/btls_maintain_b0002_g87_tok_/tools/llmvote.py",
+              "sha256": "795f85318ceb1978",
+              "lines": 185,
+              "functions": [
+                "llm_call_fn",
+                "vote_predict",
+                "flat_answers",
+                "evaluate",
+                "refine"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": true,
+              "uses_agent": false,
+              "llm_depth": 1,
+              "composition_depth": 0,
+              "docstring": "Resumable parallel self-consistency (majority-vote) LLM prediction.\n\nOne call replaces the usual 3-5 throwaway scripts (probe / full run / rerun\nmissing / refine): it parallelises calls, votes, persis",
+              "syntax_error": null
+            },
+            "submit": {
+              "name": "submit",
+              "path": "/tmp/btls_maintain_b0002_g87_tok_/tools/submit.py",
+              "sha256": "da36c44d78d0804d",
+              "lines": 127,
+              "functions": [
+                "guess_header",
+                "submission_path",
+                "write_submission",
+                "validate_submission"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "Write and validate `submission.csv` with the right header, row count and domain.\n\nConventions enforced: output sits next to `data/` (never a CWD-relative guess),\none column whose header matches the ta",
+              "syntax_error": null
+            },
+            "textclf": {
+              "name": "textclf",
+              "path": "/tmp/btls_maintain_b0002_g87_tok_/tools/textclf.py",
+              "sha256": "16a6fa89e293124a",
+              "lines": 187,
+              "functions": [
+                "cv_baseline",
+                "format_report",
+                "fit_predict"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Fast TF-IDF/linear cross-validated baseline for *tabular-with-text* classification.\n\nAnswers two questions in seconds: (a) is there any signal in the raw text at all,\n(b) is the signal raw or inverted",
+              "syntax_error": null
+            }
+          },
+          "broken_imports": [],
+          "syntax_errors": [],
+          "llm_nesting_violations": [],
+          "depth_violations": [],
+          "cycles": []
+        }
+      },
+      "note": "",
+      "repair_attempted": true
+    },
+    {
+      "committed": false,
+      "batch_num": 2,
+      "librarian_status": "time_exceeded",
+      "librarian_turns": 12,
+      "librarian_cost_usd": 0.019663,
+      "gate": {
+        "ok": false,
+        "errors": [
+          "Test test_dataset_io.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_envprobe.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_llmvote.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_submit.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_textclf.py failed (exit 1, 2.89s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_jmxbu5g7/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_jmxbu5g7/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+        ],
+        "warnings": [],
+        "added": [],
+        "modified": [],
+        "removed": [],
+        "tests_run": 5,
+        "tests_passed": 0,
+        "test_durations": {
+          "test_dataset_io.py": 90.16,
+          "test_envprobe.py": 90.22,
+          "test_llmvote.py": 90.16,
+          "test_submit.py": 90.16,
+          "test_textclf.py": 2.89
+        },
+        "module_lines": {
+          "dataset_io": 162,
+          "envprobe": 153,
+          "llmvote": 185,
+          "submit": 122,
+          "textclf": 187
+        },
+        "analysis": {
+          "modules": {
+            "dataset_io": {
+              "name": "dataset_io",
+              "path": "/tmp/btls_maintain_b0002_jmxbu5g7/tools/dataset_io.py",
+              "sha256": "37f2c2d3f2447922",
+              "lines": 162,
+              "functions": [
+                "find_data_dir",
+                "load_split",
+                "load_task",
+                "detect_columns",
+                "as_text",
+                "subset"
+              ],
+              "imports": [],
+              "used_by": [
+                "envprobe",
+                "submit"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Uniform, CWD-robust loading of task data (`data/train`, `data/test`, ...).\n\nHandles HuggingFace `save_to_disk` dirs, CSV, parquet and JSON/JSONL, and\nauto-detects text / label / id columns so downstre",
+              "syntax_error": null
+            },
+            "envprobe": {
+              "name": "envprobe",
+              "path": "/tmp/btls_maintain_b0002_jmxbu5g7/tools/envprobe.py",
+              "sha256": "e05fd72c6653d79a",
+              "lines": 153,
+              "functions": [
+                "safe_env",
+                "cached_hf_models",
+                "probe",
+                "check_dataset",
+                "report"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "One-shot environment + data readiness probe for ML tasks on this cluster.\n\nReports working library versions, GPU availability, which HF models are actually\ncached offline, and which Trainer/from_pretr",
+              "syntax_error": null
+            },
+            "llmvote": {
+              "name": "llmvote",
+              "path": "/tmp/btls_maintain_b0002_jmxbu5g7/tools/llmvote.py",
+              "sha256": "795f85318ceb1978",
+              "lines": 185,
+              "functions": [
+                "llm_call_fn",
+                "vote_predict",
+                "flat_answers",
+                "evaluate",
+                "refine"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": true,
+              "uses_agent": false,
+              "llm_depth": 1,
+              "composition_depth": 0,
+              "docstring": "Resumable parallel self-consistency (majority-vote) LLM prediction.\n\nOne call replaces the usual 3-5 throwaway scripts (probe / full run / rerun\nmissing / refine): it parallelises calls, votes, persis",
+              "syntax_error": null
+            },
+            "submit": {
+              "name": "submit",
+              "path": "/tmp/btls_maintain_b0002_jmxbu5g7/tools/submit.py",
+              "sha256": "9c4b89ce4ddfa048",
+              "lines": 122,
+              "functions": [
+                "guess_header",
+                "submission_path",
+                "write_submission",
+                "validate_submission"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "Write and validate `submission.csv` with the right header, row count and domain.\n\nConventions enforced: output sits next to `data/` (never a CWD-relative guess),\none column whose header matches the ta",
+              "syntax_error": null
+            },
+            "textclf": {
+              "name": "textclf",
+              "path": "/tmp/btls_maintain_b0002_jmxbu5g7/tools/textclf.py",
+              "sha256": "16a6fa89e293124a",
+              "lines": 187,
+              "functions": [
+                "cv_baseline",
+                "format_report",
+                "fit_predict"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Fast TF-IDF/linear cross-validated baseline for *tabular-with-text* classification.\n\nAnswers two questions in seconds: (a) is there any signal in the raw text at all,\n(b) is the signal raw or inverted",
+              "syntax_error": null
+            }
+          },
+          "broken_imports": [],
+          "syntax_errors": [],
+          "llm_nesting_violations": [],
+          "depth_violations": [],
+          "cycles": []
+        }
+      },
+      "note": "",
+      "repair_attempted": true
+    },
+    {
+      "committed": false,
+      "batch_num": 2,
+      "librarian_status": "time_exceeded",
+      "librarian_turns": 21,
+      "librarian_cost_usd": 0.06069,
+      "gate": {
+        "ok": false,
+        "errors": [
+          "Test test_dataset_io.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_envprobe.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_llmvote.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_submit.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_textclf.py failed (exit 1, 2.85s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_01am8ppl/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_01am8ppl/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+        ],
+        "warnings": [],
+        "added": [],
+        "modified": [],
+        "removed": [],
+        "tests_run": 5,
+        "tests_passed": 0,
+        "test_durations": {
+          "test_dataset_io.py": 90.11,
+          "test_envprobe.py": 90.22,
+          "test_llmvote.py": 90.16,
+          "test_submit.py": 90.14,
+          "test_textclf.py": 2.85
+        },
+        "module_lines": {
+          "dataset_io": 162,
+          "envprobe": 153,
+          "llmvote": 185,
+          "submit": 122,
+          "textclf": 187
+        },
+        "analysis": {
+          "modules": {
+            "dataset_io": {
+              "name": "dataset_io",
+              "path": "/tmp/btls_maintain_b0002_01am8ppl/tools/dataset_io.py",
+              "sha256": "37f2c2d3f2447922",
+              "lines": 162,
+              "functions": [
+                "find_data_dir",
+                "load_split",
+                "load_task",
+                "detect_columns",
+                "as_text",
+                "subset"
+              ],
+              "imports": [],
+              "used_by": [
+                "envprobe",
+                "submit"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Uniform, CWD-robust loading of task data (`data/train`, `data/test`, ...).\n\nHandles HuggingFace `save_to_disk` dirs, CSV, parquet and JSON/JSONL, and\nauto-detects text / label / id columns so downstre",
+              "syntax_error": null
+            },
+            "envprobe": {
+              "name": "envprobe",
+              "path": "/tmp/btls_maintain_b0002_01am8ppl/tools/envprobe.py",
+              "sha256": "e05fd72c6653d79a",
+              "lines": 153,
+              "functions": [
+                "safe_env",
+                "cached_hf_models",
+                "probe",
+                "check_dataset",
+                "report"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "One-shot environment + data readiness probe for ML tasks on this cluster.\n\nReports working library versions, GPU availability, which HF models are actually\ncached offline, and which Trainer/from_pretr",
+              "syntax_error": null
+            },
+            "llmvote": {
+              "name": "llmvote",
+              "path": "/tmp/btls_maintain_b0002_01am8ppl/tools/llmvote.py",
+              "sha256": "795f85318ceb1978",
+              "lines": 185,
+              "functions": [
+                "llm_call_fn",
+                "vote_predict",
+                "flat_answers",
+                "evaluate",
+                "refine"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": true,
+              "uses_agent": false,
+              "llm_depth": 1,
+              "composition_depth": 0,
+              "docstring": "Resumable parallel self-consistency (majority-vote) LLM prediction.\n\nOne call replaces the usual 3-5 throwaway scripts (probe / full run / rerun\nmissing / refine): it parallelises calls, votes, persis",
+              "syntax_error": null
+            },
+            "submit": {
+              "name": "submit",
+              "path": "/tmp/btls_maintain_b0002_01am8ppl/tools/submit.py",
+              "sha256": "9c4b89ce4ddfa048",
+              "lines": 122,
+              "functions": [
+                "guess_header",
+                "submission_path",
+                "write_submission",
+                "validate_submission"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "Write and validate `submission.csv` with the right header, row count and domain.\n\nConventions enforced: output sits next to `data/` (never a CWD-relative guess),\none column whose header matches the ta",
+              "syntax_error": null
+            },
+            "textclf": {
+              "name": "textclf",
+              "path": "/tmp/btls_maintain_b0002_01am8ppl/tools/textclf.py",
+              "sha256": "16a6fa89e293124a",
+              "lines": 187,
+              "functions": [
+                "cv_baseline",
+                "format_report",
+                "fit_predict"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Fast TF-IDF/linear cross-validated baseline for *tabular-with-text* classification.\n\nAnswers two questions in seconds: (a) is there any signal in the raw text at all,\n(b) is the signal raw or inverted",
+              "syntax_error": null
+            }
+          },
+          "broken_imports": [],
+          "syntax_errors": [],
+          "llm_nesting_violations": [],
+          "depth_violations": [],
+          "cycles": []
+        }
+      },
+      "note": "",
+      "repair_attempted": true
+    },
+    {
+      "committed": false,
+      "batch_num": 2,
+      "librarian_status": "time_exceeded",
+      "librarian_turns": 29,
+      "librarian_cost_usd": 0.111365,
+      "gate": {
+        "ok": false,
+        "errors": [
+          "Test test_envprobe.py failed (exit 1, 5.03s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_envprobe.py\", line 43, in <module>\n    test_safe_env_and_check_dataset_are_concrete()\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_envprobe.py\", line 38, in test_safe_env_and_check_dataset_are_concrete\n    assert cd[\"sampled_rows\"] == len(s[\"train\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+          "Test test_llmvote.py timed out (>90s); keep each replay test fast (<15s) by testing small bounded budgets/subsets.",
+          "Test test_submit.py failed (exit 1, 0.98s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_submit.py\", line 73, in <module>\n    test_write_and_validate_on_real_snapshots()\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_submit.py\", line 39, in test_write_and_validate_on_real_snapshots\n    if len(y) > 1 and y[0] != y[1]:  # catches row-count + constant-column bugs\n                      ^^^^^^^^^^^^\nValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+          "Test test_textclf.py failed (exit 1, 3.09s):\nTraceback (most recent call last):\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_textclf.py\", line 69, in <module>\n    test_cv_baseline_reports_reasonably()\n  File \"/tmp/btls_maintain_b0002_nvuc_n26/tools/tests/test_textclf.py\", line 37, in test_cv_baseline_reports_reasonably\n    assert 0.0 <= best[\"acc\"] <= 1.0 and 0.0 <= best[\"auc\"] <= 1.0\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'NoneType'"
+        ],
+        "warnings": [],
+        "added": [],
+        "modified": [
+          "dataset_io",
+          "envprobe",
+          "submit"
+        ],
+        "removed": [],
+        "tests_run": 5,
+        "tests_passed": 1,
+        "test_durations": {
+          "test_dataset_io.py": 1.32,
+          "test_envprobe.py": 5.03,
+          "test_llmvote.py": 90.1,
+          "test_submit.py": 0.98,
+          "test_textclf.py": 3.09
+        },
+        "module_lines": {
+          "dataset_io": 267,
+          "envprobe": 154,
+          "llmvote": 185,
+          "submit": 124,
+          "textclf": 187
+        },
+        "analysis": {
+          "modules": {
+            "dataset_io": {
+              "name": "dataset_io",
+              "path": "/tmp/btls_maintain_b0002_nvuc_n26/tools/dataset_io.py",
+              "sha256": "d48d038a134bef64",
+              "lines": 267,
+              "functions": [
+                "find_data_dir",
+                "load_split",
+                "load_task",
+                "split_summary",
+                "safe_nunique",
+                "detect_columns",
+                "as_text",
+                "subset"
+              ],
+              "imports": [],
+              "used_by": [
+                "envprobe",
+                "submit"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Uniform, CWD-robust loading of task data (`data/train`, `data/test`, ...).\n\nHandles HuggingFace `save_to_disk` dirs, CSV, parquet and JSON/JSONL, and\nauto-detects text / label / id columns so downstre",
+              "syntax_error": null
+            },
+            "envprobe": {
+              "name": "envprobe",
+              "path": "/tmp/btls_maintain_b0002_nvuc_n26/tools/envprobe.py",
+              "sha256": "dc226a35f4c79537",
+              "lines": 154,
+              "functions": [
+                "safe_env",
+                "cached_hf_models",
+                "probe",
+                "check_dataset",
+                "report"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "One-shot environment + data readiness probe for ML tasks on this cluster.\n\nReports working library versions, GPU availability, which HF models are actually\ncached offline, and which Trainer/from_pretr",
+              "syntax_error": null
+            },
+            "llmvote": {
+              "name": "llmvote",
+              "path": "/tmp/btls_maintain_b0002_nvuc_n26/tools/llmvote.py",
+              "sha256": "795f85318ceb1978",
+              "lines": 185,
+              "functions": [
+                "llm_call_fn",
+                "vote_predict",
+                "flat_answers",
+                "evaluate",
+                "refine"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": true,
+              "uses_agent": false,
+              "llm_depth": 1,
+              "composition_depth": 0,
+              "docstring": "Resumable parallel self-consistency (majority-vote) LLM prediction.\n\nOne call replaces the usual 3-5 throwaway scripts (probe / full run / rerun\nmissing / refine): it parallelises calls, votes, persis",
+              "syntax_error": null
+            },
+            "submit": {
+              "name": "submit",
+              "path": "/tmp/btls_maintain_b0002_nvuc_n26/tools/submit.py",
+              "sha256": "9259a31e3df48a05",
+              "lines": 124,
+              "functions": [
+                "guess_header",
+                "submission_path",
+                "write_submission",
+                "validate_submission"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "Write and validate `submission.csv` with the right header, row count and domain.\n\nConventions enforced: output sits next to `data/` (never a CWD-relative guess),\none column whose header matches the ta",
+              "syntax_error": null
+            },
+            "textclf": {
+              "name": "textclf",
+              "path": "/tmp/btls_maintain_b0002_nvuc_n26/tools/textclf.py",
+              "sha256": "16a6fa89e293124a",
+              "lines": 187,
+              "functions": [
+                "cv_baseline",
+                "format_report",
+                "fit_predict"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Fast TF-IDF/linear cross-validated baseline for *tabular-with-text* classification.\n\nAnswers two questions in seconds: (a) is there any signal in the raw text at all,\n(b) is the signal raw or inverted",
+              "syntax_error": null
+            }
+          },
+          "broken_imports": [],
+          "syntax_errors": [],
+          "llm_nesting_violations": [],
+          "depth_violations": [],
+          "cycles": []
+        }
+      },
+      "note": "",
+      "repair_attempted": true
+    },
+    {
+      "committed": true,
+      "batch_num": 2,
+      "librarian_status": "time_exceeded",
+      "librarian_turns": 31,
+      "librarian_cost_usd": 0.099221,
+      "gate": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "added": [],
+        "modified": [
+          "dataset_io",
+          "envprobe",
+          "submit"
+        ],
+        "removed": [],
+        "tests_run": 5,
+        "tests_passed": 5,
+        "test_durations": {
+          "test_dataset_io.py": 0.77,
+          "test_envprobe.py": 5.13,
+          "test_llmvote.py": 0.86,
+          "test_submit.py": 0.7,
+          "test_textclf.py": 2.0
+        },
+        "module_lines": {
+          "dataset_io": 398,
+          "envprobe": 162,
+          "llmvote": 185,
+          "submit": 137,
+          "textclf": 187
+        },
+        "analysis": {
+          "modules": {
+            "dataset_io": {
+              "name": "dataset_io",
+              "path": "/tmp/btls_maintain_b0002_i3a9m7ww/tools/dataset_io.py",
+              "sha256": "a51f5e6991426533",
+              "lines": 398,
+              "functions": [
+                "find_data_dir",
+                "available_splits",
+                "load_split",
+                "load_task",
+                "peek",
+                "split_rows",
+                "split_meta",
+                "describe",
+                "brief",
+                "is_list_col",
+                "detect_columns",
+                "as_text",
+                "to_float_matrix",
+                "subset"
+              ],
+              "imports": [],
+              "used_by": [
+                "envprobe",
+                "submit"
+              ],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Uniform, CWD-robust loading of task data (`data/train`, `data/test`, ...).\n\nHandles HuggingFace `save_to_disk` dirs (arrow), CSV, parquet and JSON/JSONL.\nTwo access tiers keep big splits cheap:\n  * `s",
+              "syntax_error": null
+            },
+            "envprobe": {
+              "name": "envprobe",
+              "path": "/tmp/btls_maintain_b0002_i3a9m7ww/tools/envprobe.py",
+              "sha256": "1d2b983ad3fc3460",
+              "lines": 162,
+              "functions": [
+                "safe_env",
+                "cached_hf_models",
+                "probe",
+                "check_dataset",
+                "report"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "One-shot environment + data readiness probe for ML tasks on this cluster.\n\nReports working library versions, GPU availability, which HF models are actually\ncached offline, and which Trainer/from_pretr",
+              "syntax_error": null
+            },
+            "llmvote": {
+              "name": "llmvote",
+              "path": "/tmp/btls_maintain_b0002_i3a9m7ww/tools/llmvote.py",
+              "sha256": "795f85318ceb1978",
+              "lines": 185,
+              "functions": [
+                "llm_call_fn",
+                "vote_predict",
+                "flat_answers",
+                "evaluate",
+                "refine"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": true,
+              "uses_agent": false,
+              "llm_depth": 1,
+              "composition_depth": 0,
+              "docstring": "Resumable parallel self-consistency (majority-vote) LLM prediction.\n\nOne call replaces the usual 3-5 throwaway scripts (probe / full run / rerun\nmissing / refine): it parallelises calls, votes, persis",
+              "syntax_error": null
+            },
+            "submit": {
+              "name": "submit",
+              "path": "/tmp/btls_maintain_b0002_i3a9m7ww/tools/submit.py",
+              "sha256": "7cf9eca8eb86b452",
+              "lines": 137,
+              "functions": [
+                "guess_header",
+                "submission_path",
+                "write_submission",
+                "validate_submission"
+              ],
+              "imports": [
+                "dataset_io"
+              ],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 1,
+              "docstring": "Write and validate `submission.csv` with the right header, row count and domain.\n\nConventions enforced: output sits next to `data/` (never a CWD-relative guess),\none column whose header matches the ta",
+              "syntax_error": null
+            },
+            "textclf": {
+              "name": "textclf",
+              "path": "/tmp/btls_maintain_b0002_i3a9m7ww/tools/textclf.py",
+              "sha256": "16a6fa89e293124a",
+              "lines": 187,
+              "functions": [
+                "cv_baseline",
+                "format_report",
+                "fit_predict"
+              ],
+              "imports": [],
+              "used_by": [],
+              "uses_llm": false,
+              "uses_agent": false,
+              "llm_depth": 0,
+              "composition_depth": 0,
+              "docstring": "Fast TF-IDF/linear cross-validated baseline for *tabular-with-text* classification.\n\nAnswers two questions in seconds: (a) is there any signal in the raw text at all,\n(b) is the signal raw or inverted",
+              "syntax_error": null
+            }
+          },
+          "broken_imports": [],
+          "syntax_errors": [],
+          "llm_nesting_violations": [],
+          "depth_violations": [],
+          "cycles": []
+        }
+      },
+      "note": "",
+      "repair_attempted": false
+    }
+  ]
+}

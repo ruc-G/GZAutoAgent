@@ -1,0 +1,457 @@
+{
+  "store_dir": "/home/coder/btls/output/mlebench_gpu_evo/store_gpu120",
+  "curriculum_tasks_logged": 120,
+  "batches_committed": 18,
+  "total_librarian_cycles": 30,
+  "commit_gate_rejections": 12,
+  "tools_born_total": 10,
+  "tools_pruned_total": 2,
+  "tools_active": 9,
+  "eval_curve_points": 7,
+  "ood_b0": {
+    "batch": 0,
+    "tool_version": 0,
+    "total_tasks": 0,
+    "ts": 1798307666.536953,
+    "active_tools": 0,
+    "active_tool_names": [],
+    "n_ood": 12,
+    "pass_rate": 0.5833,
+    "mean_score": 0.5627,
+    "mean_turns": 13.58,
+    "mean_cost_usd": 0.016356,
+    "total_input_tokens": 1755681,
+    "total_cached_tokens": 1648128,
+    "total_output_tokens": 115436,
+    "tool_adoption_rate": 0.0,
+    "per_task": [
+      {
+        "task_id": "ood01_aerial-cactus-identification",
+        "passed": true,
+        "score": 0.87715,
+        "medal": "above_median",
+        "raw_metric": 0.99999,
+        "valid_submission": true,
+        "turns": 16,
+        "elapsed_s": 374.04,
+        "cost_usd": 0.016184,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood02_plant-pathology-2020-fgvc7",
+        "passed": true,
+        "score": 1.0,
+        "medal": "gold",
+        "raw_metric": 0.99536,
+        "valid_submission": true,
+        "turns": 17,
+        "elapsed_s": 485.22,
+        "cost_usd": 0.01631,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood03_dog-breed-identification",
+        "passed": true,
+        "score": 0.60265,
+        "medal": "above_median",
+        "raw_metric": 0.32094,
+        "valid_submission": true,
+        "turns": 13,
+        "elapsed_s": 409.21,
+        "cost_usd": 0.018863,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood04_whale-categorization-playground",
+        "passed": true,
+        "score": 0.56711,
+        "medal": "above_median",
+        "raw_metric": 0.34372,
+        "valid_submission": true,
+        "turns": 15,
+        "elapsed_s": 400.59,
+        "cost_usd": 0.017947,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood05_spooky-author-identification",
+        "passed": true,
+        "score": 0.82528,
+        "medal": "above_median",
+        "raw_metric": 0.31392,
+        "valid_submission": true,
+        "turns": 10,
+        "elapsed_s": 396.21,
+        "cost_usd": 0.008629,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood06_jigsaw-toxic-comment-classification-challenge",
+        "passed": false,
+        "score": 0.33488,
+        "medal": "valid_below_median",
+        "raw_metric": 0.97611,
+        "valid_submission": true,
+        "turns": 21,
+        "elapsed_s": 447.82,
+        "cost_usd": 0.030256,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood07_tweet-sentiment-extraction",
+        "passed": false,
+        "score": 0.2836,
+        "medal": "valid_below_median",
+        "raw_metric": 0.69559,
+        "valid_submission": true,
+        "turns": 11,
+        "elapsed_s": 273.24,
+        "cost_usd": 0.014905,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood08_lmsys-chatbot-arena",
+        "passed": true,
+        "score": 0.87145,
+        "medal": "above_median",
+        "raw_metric": 1.00817,
+        "valid_submission": true,
+        "turns": 12,
+        "elapsed_s": 397.17,
+        "cost_usd": 0.015919,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood09_mlsp-2013-birds",
+        "passed": false,
+        "score": 0.45679,
+        "medal": "valid_below_median",
+        "raw_metric": 0.86051,
+        "valid_submission": true,
+        "turns": 20,
+        "elapsed_s": 485.07,
+        "cost_usd": 0.024267,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood10_ventilator-pressure-prediction",
+        "passed": false,
+        "score": 0.25605,
+        "medal": "valid_below_median",
+        "raw_metric": 0.61444,
+        "valid_submission": true,
+        "turns": 8,
+        "elapsed_s": 393.69,
+        "cost_usd": 0.008938,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood11_nomad2018-predict-transparent-conductors",
+        "passed": false,
+        "score": 0.0,
+        "medal": "missing",
+        "raw_metric": null,
+        "valid_submission": false,
+        "turns": 14,
+        "elapsed_s": 485.11,
+        "cost_usd": 0.01828,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood12_tabular-playground-series-may-2022",
+        "passed": true,
+        "score": 0.67795,
+        "medal": "above_median",
+        "raw_metric": 0.9951,
+        "valid_submission": true,
+        "turns": 6,
+        "elapsed_s": 353.11,
+        "cost_usd": 0.005769,
+        "tools_used": []
+      }
+    ],
+    "valid_rate": 0.9167,
+    "above_median_rate": 0.5833,
+    "any_medal_rate": 0.0833,
+    "medal_counts": {
+      "above_median": 6,
+      "gold": 1,
+      "valid_below_median": 4,
+      "missing": 1
+    }
+  },
+  "ood_final": {
+    "batch": 30,
+    "tool_version": 18,
+    "total_tasks": 120,
+    "ts": 1798339393.761256,
+    "active_tools": 9,
+    "active_tool_names": [
+      "arrays",
+      "blend",
+      "dataio",
+      "envprobe",
+      "media",
+      "predaudit",
+      "runner",
+      "safety",
+      "submission"
+    ],
+    "n_ood": 12,
+    "pass_rate": 0.6667,
+    "mean_score": 0.6193,
+    "mean_turns": 17.83,
+    "mean_cost_usd": 0.036725,
+    "total_input_tokens": 5317245,
+    "total_cached_tokens": 5029504,
+    "total_output_tokens": 164595,
+    "tool_adoption_rate": 0.8333,
+    "per_task": [
+      {
+        "task_id": "ood01_aerial-cactus-identification",
+        "passed": true,
+        "score": 0.87715,
+        "medal": "above_median",
+        "raw_metric": 0.99997,
+        "valid_submission": true,
+        "turns": 12,
+        "elapsed_s": 329.41,
+        "cost_usd": 0.025822,
+        "tools_used": [
+          "dataio",
+          "predaudit",
+          "safety",
+          "submission"
+        ]
+      },
+      {
+        "task_id": "ood02_plant-pathology-2020-fgvc7",
+        "passed": true,
+        "score": 1.0,
+        "medal": "gold",
+        "raw_metric": 0.99182,
+        "valid_submission": true,
+        "turns": 15,
+        "elapsed_s": 398.89,
+        "cost_usd": 0.015676,
+        "tools_used": [
+          "dataio",
+          "predaudit",
+          "submission"
+        ]
+      },
+      {
+        "task_id": "ood03_dog-breed-identification",
+        "passed": false,
+        "score": 0.0,
+        "medal": "missing",
+        "raw_metric": null,
+        "valid_submission": false,
+        "turns": 14,
+        "elapsed_s": 444.65,
+        "cost_usd": 0.037092,
+        "tools_used": [
+          "dataio",
+          "predaudit"
+        ]
+      },
+      {
+        "task_id": "ood04_whale-categorization-playground",
+        "passed": true,
+        "score": 0.57467,
+        "medal": "above_median",
+        "raw_metric": 0.34541,
+        "valid_submission": true,
+        "turns": 27,
+        "elapsed_s": 464.95,
+        "cost_usd": 0.042803,
+        "tools_used": [
+          "dataio",
+          "submission"
+        ]
+      },
+      {
+        "task_id": "ood05_spooky-author-identification",
+        "passed": true,
+        "score": 0.93398,
+        "medal": "bronze",
+        "raw_metric": 0.28155,
+        "valid_submission": true,
+        "turns": 22,
+        "elapsed_s": 380.98,
+        "cost_usd": 0.049491,
+        "tools_used": [
+          "dataio",
+          "predaudit",
+          "submission"
+        ]
+      },
+      {
+        "task_id": "ood06_jigsaw-toxic-comment-classification-challenge",
+        "passed": false,
+        "score": 0.26349,
+        "medal": "valid_below_median",
+        "raw_metric": 0.97436,
+        "valid_submission": true,
+        "turns": 20,
+        "elapsed_s": 410.0,
+        "cost_usd": 0.070333,
+        "tools_used": [
+          "dataio",
+          "predaudit",
+          "submission"
+        ]
+      },
+      {
+        "task_id": "ood07_tweet-sentiment-extraction",
+        "passed": false,
+        "score": 0.27461,
+        "medal": "valid_below_median",
+        "raw_metric": 0.68736,
+        "valid_submission": true,
+        "turns": 12,
+        "elapsed_s": 478.01,
+        "cost_usd": 0.028817,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood08_lmsys-chatbot-arena",
+        "passed": true,
+        "score": 0.80628,
+        "medal": "above_median",
+        "raw_metric": 1.01486,
+        "valid_submission": true,
+        "turns": 12,
+        "elapsed_s": 374.42,
+        "cost_usd": 0.036659,
+        "tools_used": [
+          "dataio",
+          "predaudit",
+          "submission"
+        ]
+      },
+      {
+        "task_id": "ood09_mlsp-2013-birds",
+        "passed": true,
+        "score": 0.81481,
+        "medal": "silver",
+        "raw_metric": 0.91371,
+        "valid_submission": true,
+        "turns": 24,
+        "elapsed_s": 399.34,
+        "cost_usd": 0.051492,
+        "tools_used": []
+      },
+      {
+        "task_id": "ood10_ventilator-pressure-prediction",
+        "passed": false,
+        "score": 0.30595,
+        "medal": "valid_below_median",
+        "raw_metric": 0.42911,
+        "valid_submission": true,
+        "turns": 20,
+        "elapsed_s": 420.96,
+        "cost_usd": 0.027042,
+        "tools_used": [
+          "dataio",
+          "predaudit",
+          "submission"
+        ]
+      },
+      {
+        "task_id": "ood11_nomad2018-predict-transparent-conductors",
+        "passed": true,
+        "score": 0.99886,
+        "medal": "gold",
+        "raw_metric": 0.05143,
+        "valid_submission": true,
+        "turns": 23,
+        "elapsed_s": 424.24,
+        "cost_usd": 0.036366,
+        "tools_used": [
+          "dataio",
+          "predaudit",
+          "runner",
+          "submission"
+        ]
+      },
+      {
+        "task_id": "ood12_tabular-playground-series-may-2022",
+        "passed": true,
+        "score": 0.5816,
+        "medal": "above_median",
+        "raw_metric": 0.98915,
+        "valid_submission": true,
+        "turns": 13,
+        "elapsed_s": 449.66,
+        "cost_usd": 0.019107,
+        "tools_used": [
+          "dataio",
+          "predaudit",
+          "submission"
+        ]
+      }
+    ],
+    "valid_rate": 0.9167,
+    "above_median_rate": 0.6667,
+    "any_medal_rate": 0.3333,
+    "medal_counts": {
+      "above_median": 4,
+      "gold": 2,
+      "missing": 1,
+      "bronze": 1,
+      "valid_below_median": 3,
+      "silver": 1
+    }
+  },
+  "paired_ab": {
+    "store": "/home/coder/btls/output/mlebench_gpu_evo/store_gpu120",
+    "model": "deepseek-flash",
+    "n_ood": 12,
+    "bare": {
+      "n": 12,
+      "valid_rate": 0.6667,
+      "above_median_rate": 0.4167,
+      "any_medal_rate": 0.1667,
+      "medal_counts": {
+        "above_median": 3,
+        "gold": 1,
+        "missing": 4,
+        "bronze": 1,
+        "valid_below_median": 3
+      },
+      "mean_percentile_score": 0.4282,
+      "mean_turns": 15.33,
+      "mean_elapsed_s": 420.8,
+      "mean_total_tokens": 266984.9,
+      "mean_uncached_tokens": 15540.9,
+      "mean_output_tokens": 11476.0,
+      "mean_cost_usd": 0.024287,
+      "total_cost_usd": 0.291448
+    },
+    "evolved": {
+      "n": 12,
+      "valid_rate": 0.9167,
+      "above_median_rate": 0.5833,
+      "any_medal_rate": 0.3333,
+      "medal_counts": {
+        "above_median": 3,
+        "gold": 2,
+        "bronze": 2,
+        "valid_below_median": 4,
+        "missing": 1
+      },
+      "mean_percentile_score": 0.5942,
+      "mean_turns": 14.0,
+      "mean_elapsed_s": 424.08,
+      "mean_total_tokens": 259672.2,
+      "mean_uncached_tokens": 17913.4,
+      "mean_output_tokens": 9790.8,
+      "mean_cost_usd": 0.023014,
+      "total_cost_usd": 0.276166
+    }
+  },
+  "figures": [
+    "/home/coder/btls/output/mlebench_gpu_evo/store_gpu120/figures/mlebench_evolution_summary.png"
+  ]
+}
