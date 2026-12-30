@@ -1,0 +1,83 @@
+# O2Flow Phase 1 Experiment Configuration — FlowBank MATH Protocol
+# Dataset: Hendrycks MATH Level-5 (4 categories: Counting & Probability, Number Theory, Prealgebra, Precalculus)
+# Split: 1:4 -> 119 train / 486 test (total 605 problems, exact FlowBank counts)
+# Stage 1 (DiverseFlow): 30 rounds (7 warm-up + 23 complementarity)
+# Stage 2 (CuraFlow): saturation tau = 0.96, correlation + cost tiebreaker
+# Stage 3 (Online-O): Frozen BGE embedding + 5-Fold Dual-Tower MLP & Bipartite GNN over lambda grid
+
+dataset:
+  benchmark: MATH
+  data_dir: /home/coder/O2Flow/data/math
+  train_size: 119
+  seed: 42
+
+bank:
+  root_dir: /home/coder/O2Flow/banks
+  benchmark: math_flowbank_v1
+
+# Offline Workflow Designer (strong coding & reasoning model on Sub2API)
+optimizer_llm:
+  model: deepseek-v4-pro
+  provider: openai-chat
+  api_base: https://sub2api.xinzhu-ai.com.cn/v1
+  auth: api_key
+  api_key_env: DEEPSEEK_API_KEY
+  api_key_file: ~/.freehand/sub2api.key
+  temperature: 0.7
+  max_tokens: 8192
+  reasoning_effort: low
+  timeout_s: 180.0
+  max_concurrency: 2
+  max_retries: 8
+
+# Workflow Executor (fast, cost-effective executor on Sub2API; 11x faster than glm-5.3-flash)
+executor_llm:
+  model: deepseek-flash
+  provider: openai-chat
+  api_base: https://sub2api.xinzhu-ai.com.cn/v1
+  auth: api_key
+  api_key_env: DEEPSEEK_API_KEY
+  api_key_file: ~/.freehand/sub2api.key
+  temperature: 0.0
+  max_tokens: 3072
+  reasoning_effort: null
+  timeout_s: 120.0
+  max_concurrency: 12
+  max_retries: 8
+
+diverse_flow:
+  total_rounds: 30
+  warmup_rounds: 7
+  allowed_tools:
+    - custom
+    - programmer
+    - sc_ensemble
+    - review
+    - revise
+    - format_answer
+  eval_concurrency: 6
+  smoke_size: 3
+  query_timeout_s: 240.0
+  max_tool_calls: 20
+  max_gen_retries: 2
+  seed: 42
+
+curaflow:
+  tau: 0.96
+  min_k: 2
+  max_k: 8
+  fixed_k: null
+
+router:
+  embedding_model: BAAI/bge-base-en-v1.5
+  hidden_dim: 128
+  dropout: 0.25
+  n_folds: 5
+  epochs: 160
+  lr: 0.002
+  weight_decay: 0.001
+  beta_cost: 0.25
+  beta_rank: 0.5
+  gnn_knn: 12
+  lambda_grid: [0.0, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0]
+  seed: 42
